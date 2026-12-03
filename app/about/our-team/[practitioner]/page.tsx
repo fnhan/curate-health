@@ -96,6 +96,7 @@ export default async function PractitionerPage(props: {
   const {
     name,
     credentials,
+    distinction,
     languages,
     commonlyTreats,
     commonlyTreatsLabel,
@@ -209,6 +210,16 @@ export default async function PractitionerPage(props: {
                       <li key={credential}>{credential}</li>
                     ))}
                   </ul>
+                ) : null}
+                {/*
+                  What the credentials alone do not say, item 16, 2026-12-03.
+                  Only Dr. Leong has one: the canonical line, which until now
+                  appeared on the Curate Lifestyle page and not on his own.
+                */}
+                {distinction?.trim() ? (
+                  <p className="max-w-[60ch] text-pretty pt-1 text-base font-light italic">
+                    {distinction.trim()}
+                  </p>
                 ) : null}
               </header>
 

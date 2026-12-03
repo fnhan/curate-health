@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { MapPinIcon } from "lucide-react";
+
 import SectionHero from "@/components/shared/section-hero";
 import SectionIntro, { toParagraphs } from "@/components/shared/section-intro";
 import { SanityImage } from "@/components/shared/sanity-image";
+import { addressOneLine } from "@/lib/address";
 import { isPaused, soonestOccurrence, sortSessions } from "@/lib/class-dates";
 import { externalLinkProps } from "@/lib/links";
-import { HOVER_UNDERLINE_INLINE } from "@/lib/hover-underline";
+import { HOVER_UNDERLINE, HOVER_UNDERLINE_INLINE } from "@/lib/hover-underline";
+import { cn } from "@/lib/utils";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { treatmentPath } from "@/lib/service-urls";
 import {
@@ -20,9 +24,15 @@ import {
   classTimeLabel,
   menuPrice,
 } from "@/lib/structured-data";
-import { CLASS_SCHEDULE_QUERY_RESULT } from "@/sanity.types";
+import {
+  CLASS_SCHEDULE_QUERY_RESULT,
+  SITE_SETTINGS_QUERY_RESULT,
+} from "@/sanity.types";
 import { sanityFetch } from "@/sanity/lib/client";
-import { CLASS_SCHEDULE_QUERY } from "@/sanity/lib/queries";
+import {
+  CLASS_SCHEDULE_QUERY,
+  SITE_SETTINGS_QUERY,
+} from "@/sanity/lib/queries";
 
 /**
  * The class schedule. CH-107.
@@ -368,6 +378,20 @@ export default async function ClassesPage() {
     ? schedule.heroImage
     : schedule.sanctuaryHeroImage;
 
+  /*
+   * Where the classes are, item 16, 2026-12-03. The page gave every day,
+   * time and teacher and never the address, which is the next thing a reader
+   * asks. Read from siteSettings, the one address in the dataset since
+   * CH-025, and linked to the Google listing as the cafe block's is. The
+   * Events already name the clinic as their location, so this is the page
+   * catching up with its own markup.
+   */
+  const siteSettings = await sanityFetch<SITE_SETTINGS_QUERY_RESULT>({
+    query: SITE_SETTINGS_QUERY,
+  });
+  const contact = siteSettings?.contactInfo;
+  const address = addressOneLine(contact?.address);
+
   return (
     <>
       <JsonLdScript
@@ -399,6 +423,22 @@ export default async function ClassesPage() {
 
       <section className="bg-white pb-28 pt-16 text-primary md:pb-36">
         <div className="container flex flex-col gap-10">
+          {address ? (
+            <address className="not-italic">
+              <a
+                className={cn(
+                  "flex w-fit items-start gap-2 font-light",
+                  HOVER_UNDERLINE
+                )}
+                href={contact?.mapLink ?? ""}
+                {...externalLinkProps(contact?.mapLink ?? "")}
+              >
+                <MapPinIcon size={18} className="mt-1 shrink-0" />
+                <span>Curate Health, {address}</span>
+              </a>
+            </address>
+          ) : null}
+
           {schedule.note?.trim() ? (
             <div className="flex flex-col gap-1">
               {schedule.note

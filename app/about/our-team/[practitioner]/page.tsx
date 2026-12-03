@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PortableText } from "next-sanity";
 
 import { portableTextComponents } from "@/components/shared/portable-text-components";
+import { getAssetDownloadUrl } from "@/lib/asset-download";
 import { CONSULT_LABEL, consultHref } from "@/lib/consult";
 import { HOVER_UNDERLINE } from "@/lib/hover-underline";
 import { externalLinkProps } from "@/lib/links";
@@ -47,10 +48,15 @@ import { PRACTITIONER_BY_SLUG_QUERY } from "@/sanity/lib/queries";
  * Where the booking button goes when someone has no Jane profile.
  *
  * A choice rather than a URL, so replacing the referral form updates this
- * with it instead of leaving the button on the old file.
+ * with it instead of leaving the button on the old file. The referral form
+ * resolves to the file itself, read off the Curate Lifestyle page in the
+ * query; the address here is only where it falls back to if that page has no
+ * form. Until 2026-12-03 it was the only address, an anchor, #referral, that
+ * the page does not have, so Dr. Leong's "Curate Lifestyle Referral Form"
+ * button opened the top of a page instead of the form. Frank caught it.
  */
 const CTA_TARGETS: Record<string, string> = {
-  curateLifestyleReferralForm: "/our-programs/curate-lifestyle#referral",
+  curateLifestyleReferralForm: "/our-programs/curate-lifestyle",
   curateLifestyleProgram: "/our-programs/curate-lifestyle",
 };
 
@@ -113,7 +119,16 @@ export default async function PractitionerPage(props: {
   // consultHref still applies the one rule every page shares.
   const consultUrl = consultHref({ consultUrl: person.consultUrl });
 
-  const ctaHref = bookingCtaTarget ? CTA_TARGETS[bookingCtaTarget] : undefined;
+  // The referral form is the file, downloaded under its own name, the same
+  // link the Curate Lifestyle page builds. Anything else, or a page with no
+  // form on it, takes the address in CTA_TARGETS.
+  const referralFormUrl = getAssetDownloadUrl(person.referralForm);
+  const ctaHref =
+    bookingCtaTarget === "curateLifestyleReferralForm" && referralFormUrl
+      ? referralFormUrl
+      : bookingCtaTarget
+        ? CTA_TARGETS[bookingCtaTarget]
+        : undefined;
   const services = (provides ?? []).filter((t) => t.title && t.slug);
   const given = firstName(name!);
 
@@ -184,6 +199,7 @@ export default async function PractitionerPage(props: {
                   {ctaHref && bookingCtaLabel ? (
                     <Link
                       href={ctaHref}
+                      {...externalLinkProps(ctaHref)}
                       className="block w-full border border-primary px-6 py-4 text-center text-base font-medium transition-colors hover:bg-primary hover:text-white"
                     >
                       {bookingCtaLabel}

@@ -530,6 +530,10 @@ export const PRACTITIONER_BY_SLUG_QUERY = groq`
   bookingNote,
   bookingCtaLabel,
   bookingCtaTarget,
+  // The referral form the Curate Lifestyle page offers, for a button whose
+  // destination is the referral form. Read off that page, so replacing the
+  // form there moves this button with it.
+  "referralForm": *[_type == "serviceLifestyle" && slug.current == "curate-lifestyle"][0].referral_form_pdf.asset->{ url, originalFilename },
   "provides": *[_type == "treatments" && isActive == true && references(^._id)]
     | order(title asc){
       title,

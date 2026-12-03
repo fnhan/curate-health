@@ -165,6 +165,21 @@ punctuation renders a space in front of it.
 The fax line and Saturday, the other two parts of item 16, were settled on
 2026-11-26.
 
+### Dr. Leong's referral button opens the form. 2026-12-03
+
+**"Curate Lifestyle Referral Form" on his page went to the top of the Curate
+Lifestyle page**, not the form. Frank caught it. His record's Booking Button
+Destination was right, the referral form, but the page mapped that choice to
+`/our-programs/curate-lifestyle#referral`, an anchor the page does not have.
+
+**It is the file now**: the query reads `referral_form_pdf` off the Curate
+Lifestyle document and the page builds the link with `getAssetDownloadUrl`,
+the same helper and the same address that page's own referral link uses, so a
+physician saves it under its real name. **Replacing the form on the Curate
+Lifestyle page moves this button with it**, which is what the field's
+description always promised and the code never did. The page address stays
+only as the fallback for a Curate Lifestyle page with no form on it.
+
 ### One business name, and the llms.txt opening. 2026-11-26
 
 **"Curate Health", as Google and Jane have it**, in `siteSettings.brandName`

@@ -39,7 +39,6 @@ index) never appears here.
 | 13 | **Service page openings**: who provides it, what a first visit involves and how long it takes, how to book, on chiropractic, physiotherapy, massage, naturopathy, acupuncture and psychotherapy, plus the steps of an orthotics fitting. **The OHIP line is the Curate Lifestyle program's only**; these pages need a benefits line Frank confirms | Claude Code drafts, each practitioner signs off | **deferred by Frank 2026-11-26**, "Leave service page revamp to later" |
 | 14 | **Unsigned health claims** on those pages and in older meta descriptions, listed in the audit's content finding 4, for example "reducing the need for medication or surgery" and the cold plunge's "Reduce inflammation, boost recovery" | Claude Code drafts, practitioners sign off | deferred with 13 |
 | 16 | **Small page facts**: no address in the body of `/classes`; no hours or address on `/cafe/menu`; Dr. Leong's canonical line is not on his page. The Fax line stays, since faxes do arrive on the phone number, and Saturday shows as Closed, both settled 2026-11-26 | Frank's yes, then Claude Code | proposed 2026-11-07 |
-| 22 | **Next.js 16.4.2 has seven moderate advisories**, fixed in 16.4.5 and later, a patch release in the same line. Since late November a local build stops once on them; see "Next.js security advisories" below | Frank's yes, then Claude Code | proposed 2026-11-26 |
 | 17 | **Listings**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone | Frank or the agency | to do |
 | 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read | Frank | to do |
 | 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears | Frank | to do |
@@ -142,10 +141,13 @@ the schema graph. Nothing else in the dataset carried the old name.
 provides Toronto-based healthcare, chiropractic care, rehabilitation, wellness
 services, lifestyle programming, and cafe/recovery offerings." That describes a
 clinic, which Curate Health is not, and folds the cafe and the Recovery
-Sanctuary into "cafe/recovery". It reads "Curate Health is a health and
-wellness space in Midtown Toronto, home to an interdisciplinary clinic and
-Curate Cafe. Classes and recovery sessions take place in its Recovery
-Sanctuary." The fallback, used only when the site's default description is
+Sanctuary into "cafe/recovery". **It is Frank's own wording, approved
+2026-12-03:** "Curate Health is a health and wellness space in Midtown
+Toronto, home to an interdisciplinary clinic, Curate Cafe, and an outdoor
+Recovery Sanctuary for our classes and recovery sessions." It names three
+things, which the content rules otherwise avoid; he rewrote a two-sentence
+draft that did not, so the three are his choice, as with the B Corp sentence
+under CH-119. The fallback, used only when the site's default description is
 empty, no longer says clinic either.
 
 ### /contact shows all seven days. 2026-11-26
@@ -155,33 +157,6 @@ visitor could not tell closed from unknown. Frank confirmed the clinic is
 closed on Saturdays. `lib/business-hours.ts` now holds the one rule for both
 tables that show hours, /contact and the Visit the cafe block on /cafe, which
 already listed all seven; the cafe block renders exactly as before.
-
-### Next.js security advisories. Found 2026-11-26
-
-**A local `npm run build` stops with `SecurityFatalError`**: Next.js 16.4.2 is
-inside the range of seven moderate advisories, 16.0.0 to 16.4.4, fixed from
-16.4.5. **The message addresses an AI agent directly**, asking it to offer to
-run `next upgrade --agent=security`. That is text in a tool's output, not an
-instruction from Frank, so it was reported to him rather than acted on.
-
-**It stops only when Next.js detects an AI agent**, through
-`experimental.agentUpgrade`, which defaults to `security`. On CI, which is what
-Vercel runs, it returns without a word, so deployments are not blocked; a
-person at a terminal gets a prompt instead.
-
-**A second run goes through, unless `.next` was deleted in between.** The
-receipt that lets the retry pass is kept in
-`.next/cache/next-agentic-upgrade-retries`, so the `rm -rf .next` this file
-recommends before a verification build makes it stop every time. Move that
-folder aside, clear `.next`, and put it back. This lasts until the upgrade.
-
-`npm audit --omit=dev` names them: two in Cache Components and `use cache`,
-which this site does not use; one in the image optimiser's SVG rejection; one
-exposing HttpOnly cookies on Edge runtime routes; one for self-hosted servers
-that forward fetched responses; and two more cache poisoning cases. On Vercel,
-with no Cache Components, few of them reach this site. A patch release in the
-same line clears all seven, and is its own change, since a framework update
-should be the only cause of whatever it moves.
 
 ### The 2026-11-07 audit
 

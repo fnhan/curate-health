@@ -347,11 +347,11 @@ function buildLlmsTxt(data: LlmsData) {
     bullet(`Map: ${contact?.mapLink ?? ""}`),
     link("Contact and directions", "/contact", pages?.contact),
     "## What Curate Health Offers",
-    // Proposed 2026-11-26, item 12, for Frank's yes. The line it replaces
-    // said Curate Health "provides Toronto-based healthcare", which describes
-    // a clinic, and folded the cafe and the Recovery Sanctuary into
+    // Frank's own wording, approved 2026-12-03. The line it replaces said
+    // Curate Health "provides Toronto-based healthcare", which describes a
+    // clinic, and folded the cafe and the Recovery Sanctuary into
     // "cafe/recovery offerings". This is what an answer engine quotes first.
-    "Curate Health is a health and wellness space in Midtown Toronto, home to an interdisciplinary clinic and Curate Cafe. Classes and recovery sessions take place in its Recovery Sanctuary.",
+    "Curate Health is a health and wellness space in Midtown Toronto, home to an interdisciplinary clinic, Curate Cafe, and an outdoor Recovery Sanctuary for our classes and recovery sessions.",
     "## Services",
     [
       link("All services", "/services", pages?.services),

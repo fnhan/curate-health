@@ -44,7 +44,7 @@ export function CafeHours({
    * of places repeated for search rather than an answer to "where are you".
    */
   catchment?: boolean;
-  /** For the section: /cafe/menu sets it on platinum, after a white list. */
+  /** For the section: /cafe/menu sets it on the dark green, with white text. */
   className?: string;
 }) {
   const hours = siteSettings?.businessHours;

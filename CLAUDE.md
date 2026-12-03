@@ -137,11 +137,17 @@ Three pages answered most questions and left out the next one. Frank's go,
   CH-025, and the class Events already named the clinic as their location, so
   the page now says what its markup said.
 - **/cafe/menu ends on the cafe's hours, address and phone**, the same
-  `CafeHours` block as /cafe so the two cannot disagree, on platinum after the
-  white list. **Without its neighbourhood sentence**: that sentence is main
-  content on /cafe, the page the cafe's Google listing opens, and a third copy
-  starts to read as places repeated for search. `catchment={false}` turns it
-  off; /cafe keeps it.
+  `CafeHours` block as /cafe so the two cannot disagree. **On the dark green
+  with white text, Frank's call on 2026-12-03**: it shipped on platinum and ran
+  straight into the survey block, which is platinum too and closes every page.
+  **Without its neighbourhood sentence**: that sentence is main content on
+  /cafe, the page the cafe's Google listing opens, and a third copy starts to
+  read as places repeated for search. `catchment={false}` turns it off; /cafe
+  keeps it.
+
+  **Frank's colour words**: "olive" is `primary`, the dark green, and "light
+  green" is `platinum`. Read them that way, since neither word is a token in
+  the theme.
 - **Dr. Leong's canonical line is on his own page**, under his credentials, in
   `distinction`, a new field on the practitioner record that only he fills.
   His bio, which is out of scope, is untouched.

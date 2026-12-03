@@ -335,13 +335,16 @@ export default async function CafeMenuPage() {
         When the cafe is open and where it is, item 16, 2026-12-03. Somebody
         who lands on the menu from a search asks those next, and this page
         answered neither. The same block as /cafe, so the two cannot disagree,
-        without its neighbourhood sentence, which belongs to /cafe. Platinum,
-        so it reads as its own band after the white list.
+        without its neighbourhood sentence, which belongs to /cafe.
+
+        On the dark green, white text, Frank's call on 2026-12-03. It shipped
+        on platinum and ran straight into the survey block, which is platinum
+        too and follows the page everywhere. He calls this green olive.
       */}
       <CafeHours
         siteSettings={siteSettings}
         catchment={false}
-        className="bg-platinum"
+        className="bg-primary text-white"
       />
     </div>
   );

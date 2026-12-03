@@ -6129,6 +6129,13 @@
         },
         "optional": true
       },
+      "distinction": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "photo": {
         "type": "objectAttribute",
         "value": {

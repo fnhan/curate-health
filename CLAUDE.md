@@ -19,7 +19,7 @@ Site is 51 URLs in the sitemap as of 2026-09-19. Health and wellness clinic with
 
 ---
 
-## Outstanding work, as of 2026-11-26
+## Outstanding work, as of 2026-12-03
 
 **This is the list.** Frank asked on 2026-11-02 for outstanding work to be kept
 in one place. Update it in the same change that finishes or adds an item, and
@@ -38,7 +38,6 @@ index) never appears here.
 | 9 | **Housekeeping**: the five About children's heroes ignore a Studio crop; rich text links render in `AlternatingSections` only; 6 Dependabot alerts, none in anything the live site runs | Claude Code | low priority |
 | 13 | **Service page openings**: who provides it, what a first visit involves and how long it takes, how to book, on chiropractic, physiotherapy, massage, naturopathy, acupuncture and psychotherapy, plus the steps of an orthotics fitting. **The OHIP line is the Curate Lifestyle program's only**; these pages need a benefits line Frank confirms | Claude Code drafts, each practitioner signs off | **deferred by Frank 2026-11-26**, "Leave service page revamp to later" |
 | 14 | **Unsigned health claims** on those pages and in older meta descriptions, listed in the audit's content finding 4, for example "reducing the need for medication or surgery" and the cold plunge's "Reduce inflammation, boost recovery" | Claude Code drafts, practitioners sign off | deferred with 13 |
-| 16 | **Small page facts**: no address in the body of `/classes`; no hours or address on `/cafe/menu`; Dr. Leong's canonical line is not on his page. The Fax line stays, since faxes do arrive on the phone number, and Saturday shows as Closed, both settled 2026-11-26 | Frank's yes, then Claude Code | proposed 2026-11-07 |
 | 17 | **Listings**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone | Frank or the agency | to do |
 | 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read | Frank | to do |
 | 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears | Frank | to do |
@@ -84,13 +83,13 @@ Jane has an appointment of its own for compression stockings only. 68 is the
 free pick-up for orthotics already made and 35 is recasting for existing
 patients, so neither is a first booking.
 
-**The consult stays on the product pages as the second button.** That is a
-reading of "free consult button and assessment links": the consult was the
-only button on all five until this change, so keeping it beside the
-assessment means nobody loses the free option. Emptying Complimentary Consult
-on a product takes it off that page. Reorder (37) and Recasting (35), proposed
-as further buttons on 2026-11-15, were overtaken by this instruction and not
-built.
+**The consult stays on the product pages as the second button. Frank,
+2026-12-03: "keep both".** It began as a reading of "free consult button and
+assessment links": the consult was the only button on all five until this
+change, so keeping it beside the assessment means nobody loses the free
+option. Emptying Complimentary Consult on a product takes it off that page.
+Reorder (37) and Recasting (35), proposed as further buttons on 2026-11-15,
+were overtaken by this instruction and not built.
 
 **The link lives on the practitioner's record**, `consultUrl`, because it is
 that person's offering, so switching them off takes it off every page at once.
@@ -126,6 +125,38 @@ previous link; put `?v=1` before the `#` to force a fresh load. **The "Offered
 by" panels hidden in the page list every appointment Jane sells** and prove
 nothing about the link. **The appointment the link selects is the one element
 carrying `aria-expanded="true"`.** All seven links above were read that way on
+2026-11-26.
+
+### Small page facts, item 16. Done 2026-12-03
+
+Three pages answered most questions and left out the next one. Frank's go,
+2026-12-03.
+
+- **/classes gives the address**, at the top of the practical notes, linked to
+  the Google listing. It is read from `siteSettings`, the one address since
+  CH-025, and the class Events already named the clinic as their location, so
+  the page now says what its markup said.
+- **/cafe/menu ends on the cafe's hours, address and phone**, the same
+  `CafeHours` block as /cafe so the two cannot disagree, on platinum after the
+  white list. **Without its neighbourhood sentence**: that sentence is main
+  content on /cafe, the page the cafe's Google listing opens, and a third copy
+  starts to read as places repeated for search. `catchment={false}` turns it
+  off; /cafe keeps it.
+- **Dr. Leong's canonical line is on his own page**, under his credentials, in
+  `distinction`, a new field on the practitioner record that only he fills.
+  His bio, which is out of scope, is untouched.
+  `scripts/apply-leong-distinction.js`, transaction `7RITl7nAcqp9VvmJIR4hqI`,
+  after `sanity-backup-2026-12-03-before-leong-distinction-documents.tar.gz`.
+  **Until this deploys, the Studio shows "Unknown field" on his record. Do not
+  press Remove field.**
+
+**The same line had a stray space on the Curate Lifestyle page**, live as
+"Lifestyle Medicine Doctor , reversing". The comma began its own line in the
+JSX, and JSX turns a line break between words into a space. It sits on the
+word's line now. Worth knowing for any hardcoded copy: a line that starts with
+punctuation renders a space in front of it.
+
+The fax line and Saturday, the other two parts of item 16, were settled on
 2026-11-26.
 
 ### One business name, and the llms.txt opening. 2026-11-26

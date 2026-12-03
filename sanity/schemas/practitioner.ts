@@ -119,6 +119,16 @@ export default defineType({
         Rule.required().min(1).error("At least one credential is required"),
     }),
     defineField({
+      name: "distinction",
+      title: "Distinction",
+      type: "text",
+      rows: 2,
+      description:
+        "One line under the credentials on this practitioner's page, for what the credentials alone do not say. Dr. Eric Leong's is the canonical line, used word for word wherever it appears. Leave empty for everyone else, and nothing is shown.",
+      validation: (Rule) =>
+        Rule.max(200).warning("Keep it to one line, under 200 characters"),
+    }),
+    defineField({
       name: "photo",
       title: "Photo",
       type: "image",

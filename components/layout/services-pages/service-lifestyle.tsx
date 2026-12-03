@@ -529,10 +529,15 @@ export default function ServiceLifestyleContent({
               className="h-auto w-full object-cover"
             />
           </div>
+          {/*
+            The comma starts its own line in the source, and JSX turns that
+            line break into a space, so the page read "Doctor , reversing"
+            until 2026-12-03. Keep the comma on the word's line.
+          */}
           <LargeText className="max-w-2xl text-center italic">
             Canada&apos;s only Lifestyle Medicine clinic with a triple-certified
-            Gastroenterologist, Internal Medicine and Lifestyle Medicine Doctor
-            , reversing disease from the inside out.
+            Gastroenterologist, Internal Medicine and Lifestyle Medicine Doctor,
+            reversing disease from the inside out.
           </LargeText>
         </div>
       </section>

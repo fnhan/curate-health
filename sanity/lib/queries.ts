@@ -510,6 +510,9 @@ export const PRACTITIONER_BY_SLUG_QUERY = groq`
   name,
   "slug": slug.current,
   credentials,
+  // One line under the credentials, for what they alone do not say. Only
+  // Dr. Leong has one, his canonical line.
+  distinction,
   languages,
   commonlyTreats,
   commonlyTreatsLabel,

@@ -33,8 +33,19 @@ import { SITE_SETTINGS_QUERY_RESULT } from "@/sanity.types";
 
 export function CafeHours({
   siteSettings,
+  catchment = true,
+  className,
 }: {
   siteSettings: SITE_SETTINGS_QUERY_RESULT;
+  /**
+   * The neighbourhood sentence. On by default, which is /cafe. /cafe/menu
+   * turns it off: the sentence is main content on the page the cafe's Google
+   * listing opens, and a third copy of it on the site starts to read as a list
+   * of places repeated for search rather than an answer to "where are you".
+   */
+  catchment?: boolean;
+  /** For the section: /cafe/menu sets it on platinum, after a white list. */
+  className?: string;
 }) {
   const hours = siteSettings?.businessHours;
   const contact = siteSettings?.contactInfo;
@@ -48,7 +59,7 @@ export function CafeHours({
   const rows = weekRows(hours);
 
   return (
-    <section className="bg-white py-14 text-primary md:py-24">
+    <section className={cn("bg-white py-14 text-primary md:py-24", className)}>
       <div className="container grid gap-10 md:grid-cols-2 md:gap-16">
         <div className="space-y-4">
           <h2 className="text-2xl font-light md:text-3xl">Visit the cafe</h2>
@@ -62,9 +73,10 @@ export function CafeHours({
           */}
           <p className="max-w-prose font-light leading-7">
             The cafe is inside Curate Health and keeps the same hours as the
-            clinic. We are in Midtown Toronto on Eglinton West, close to Forest
-            Hill, Cedarvale, Humewood and Oakwood Village, in the former City of
-            York.
+            clinic.
+            {catchment
+              ? " We are in Midtown Toronto on Eglinton West, close to Forest Hill, Cedarvale, Humewood and Oakwood Village, in the former City of York."
+              : null}
           </p>
           <address className="space-y-3 text-sm not-italic md:text-base">
             <a

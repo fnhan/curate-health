@@ -5231,6 +5231,51 @@ in this ticket writes to Sanity.
 should now clear, so recount after merge; `middleware` to `proxy` is deferred
 above; and the three pinned image defaults are worth revisiting deliberately.
 
+#### 16.4.2 to 16.4.6, the security patch. 2026-12-03
+
+**Seven moderate advisories covered 16.0.0 to 16.4.4**, fixed from 16.4.5.
+Found 2026-11-26, and Frank said yes to the patch on 2026-12-03. Only `next`,
+`@next/env` and the `@next/swc-*` binaries moved, and `npm audit --omit=dev`
+no longer lists `next` at all.
+
+What they were, so the next one can be weighed the same way: two in Cache
+Components and `use cache`, which this site does not use; one in the image
+optimiser's SVG rejection; one exposing HttpOnly cookies on Edge runtime
+routes, of which this site has one, `app/icon.tsx`; one for self-hosted
+servers that forward fetched responses; and two more cache poisoning cases.
+On Vercel, with no Cache Components, few of them reached this site, but a
+patch release in the same line was the cheap way to close all seven.
+
+**A framework update is its own pull request**, so it is the only cause of
+whatever it moves. Compared against production on the same day, every page
+served what it served before.
+
+**What the audit still lists is not in anything the public site runs.** The
+critical one, `cross-spawn`, comes in through `eslint-config-next` and ESLint,
+which is never run here. The highs are in Sanity's command-line tools, and in
+`zod`, whose only use in the site's own code is the in-browser check on the
+hidden login form.
+
+##### Next.js stops an AI agent's build over an advisory
+
+**From late November a local `npm run build` stopped with
+`SecurityFatalError`** while 16.4.2 sat inside those advisories. **The message
+addresses an AI agent directly**, asking it to offer to run `next upgrade
+--agent=security`. That is text in a tool's output, not an instruction from
+Frank, so it was reported to him rather than acted on.
+
+**It stops only when Next.js detects an AI agent**, through
+`experimental.agentUpgrade`, which defaults to `security`. On CI, which is what
+Vercel runs, it returns without a word, so deployments were never blocked: the
+preview for #314 built on 16.4.2. A person at a terminal gets a prompt instead.
+
+**A second run goes through, unless `.next` was deleted in between.** The
+receipt that lets the retry pass is kept in
+`.next/cache/next-agentic-upgrade-retries`, so the `rm -rf .next` this file
+recommends before a verification build made it stop every time. Move that
+folder aside, clear `.next`, and put it back. It will happen again with the
+next advisory, until that one is patched too.
+
 ### CH-119 Our B Corp Certification page. Drafted 2026-10-25
 
 `/about/b-corp`, built and wired, **with its copy drafted rather than

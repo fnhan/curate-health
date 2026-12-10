@@ -41,7 +41,7 @@ index) never appears here.
 | 17 | **Listings and mentions**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone. **Then earned mentions**: local "best of" lists and neighbourhood press, BlogTO and the like for the cafe. AI answers to "best X near me" are assembled from exactly these, see "GEO, where it stands" below | Frank or the agency | to do |
 | 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read | Frank | to do |
 | 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears **and which sites each answer cites**: those citations are the list of places to be mentioned, item 17. Same questions monthly | Frank | to do |
-| 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting); the "Take The Survey" button may go nowhere, unchecked | Frank; Claude Code | low priority |
+| 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting). (The "Take The Survey" popup was blank because the CSP blocked Youform, fixed 2026-12-10) | Frank | low priority |
 | 21 | **Curate Cafe**, from Owner.com's grader. **In Google, Frank's:** more reviews; checking the listing's menu link points at `/cafe/menu`; pasting the revised description with matcha and coffee. **The site's part is done**: the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
 | 22 | **Internal links to pages almost on page one**, from the reel Frank sent on 2026-12-10. From Search Console, the pages sitting at positions 4 to 20; then one link in the body copy of the strongest related page to each, worded as the page's own query. Every blog post from item 4 ships linked to its service and practitioner pages, and linked back from them. **Needs 18**; no extra connector, see "The internal links reel" below | Claude Code, after 18 | waiting on 18 |
 | 23 | **Practitioners' own profiles**: each practitioner's LinkedIn and other public professional profiles name Curate Health and link to their page here, and their page's `Person` markup lists those profiles in `sameAs`, which is empty for all seven today. Ties each person to Curate for search engines and AI answers. Not the college register, which carries the registration number, kept off public pages since the restructure brief | the practitioners send their URLs; Claude Code adds them | to do |
@@ -1161,6 +1161,11 @@ integration is added, add its origin in the same change.
 | `www.gstatic.com`                                                    | Mux player's Cast SDK      |
 | `www.google.com`, `maps.google.com`                                  | the map on /contact        |
 | `formspree.io`                                                       | contact and programs forms |
+| `app.youform.com`                                                   | the Take The Survey popup, frame-src only |
+
+**Youform was missing until 2026-12-10**, so the Take The Survey popup on every
+page opened blank from the day this policy shipped. The audit reads headers and
+cannot see a frame being refused, which is the paragraph below in practice.
 
 **PostHog is deliberately absent.** It is proxied through `/ingest` by the
 rewrites, so it is same-origin and `'self'` covers it. Adding

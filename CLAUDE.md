@@ -19,7 +19,7 @@ Site is 51 URLs in the sitemap as of 2026-09-19. Health and wellness clinic with
 
 ---
 
-## Outstanding work, as of 2026-12-03
+## Outstanding work, as of 2026-12-10
 
 **This is the list.** Frank asked on 2026-11-02 for outstanding work to be kept
 in one place. Update it in the same change that finishes or adds an item, and
@@ -35,14 +35,70 @@ index) never appears here.
 | 6 | **Newsletter safety net**: create a Formspree form and set `NEWSLETTER_FALLBACK_ENDPOINT` in Vercel. Until then a refused signup reaches only the Vercel log | Frank | to do |
 | 7 | **Vercel plan**: Hobby bars commercial use; Pro is his decision | Frank | open |
 | 8 | **Google Business Profile**: the primary category; whether a second listing exists for 989 Eglinton, per the CH-025 place id note; whether the old Downtown listing at 777 Bay still shows as open; the cafe as its own listing; the name reading "Curate Health" | the agency, or Frank | unverified |
-| 9 | **Housekeeping**: the five About children's heroes ignore a Studio crop; rich text links render in `AlternatingSections` only; 6 Dependabot alerts, none in anything the live site runs | Claude Code | low priority |
+| 9 | **Housekeeping**: the five About children's heroes ignore a Studio crop; 6 Dependabot alerts, none in anything the live site runs. (Rich text links render everywhere, since 2026-10-20: all 26 `PortableText` call sites pass `portableTextComponents`, checked 2026-12-10) | Claude Code | low priority |
 | 13 | **Service page openings**: who provides it, what a first visit involves and how long it takes, how to book, on chiropractic, physiotherapy, massage, naturopathy, acupuncture and psychotherapy, plus the steps of an orthotics fitting. **The OHIP line is the Curate Lifestyle program's only**; these pages need a benefits line Frank confirms | Claude Code drafts, each practitioner signs off | **deferred by Frank 2026-11-26**, "Leave service page revamp to later" |
 | 14 | **Unsigned health claims** on those pages and in older meta descriptions, listed in the audit's content finding 4, for example "reducing the need for medication or surgery" and the cold plunge's "Reduce inflammation, boost recovery" | Claude Code drafts, practitioners sign off | deferred with 13 |
-| 17 | **Listings**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone | Frank or the agency | to do |
+| 17 | **Listings and mentions**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone. **Then earned mentions**: local "best of" lists and neighbourhood press, BlogTO and the like for the cafe. AI answers to "best X near me" are assembled from exactly these, see "GEO, where it stands" below | Frank or the agency | to do |
 | 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read | Frank | to do |
-| 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears | Frank | to do |
+| 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears **and which sites each answer cites**: those citations are the list of places to be mentioned, item 17. Same questions monthly | Frank | to do |
 | 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting); the "Take The Survey" button may go nowhere, unchecked | Frank; Claude Code | low priority |
 | 21 | **Curate Cafe**, from Owner.com's grader. **In Google, Frank's:** more reviews; checking the listing's menu link points at `/cafe/menu`; pasting the revised description with matcha and coffee. **The site's part is done**: the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
+| 22 | **Internal links to pages almost on page one**, from the reel Frank sent on 2026-12-10. From Search Console, the pages sitting at positions 4 to 20; then one link in the body copy of the strongest related page to each, worded as the page's own query. Every blog post from item 4 ships linked to its service and practitioner pages, and linked back from them. **Needs 18**; no extra connector, see "The internal links reel" below | Claude Code, after 18 | waiting on 18 |
+| 23 | **Practitioners' own profiles**: each practitioner's LinkedIn and other public professional profiles name Curate Health and link to their page here, and their page's `Person` markup lists those profiles in `sameAs`, which is empty for all seven today. Ties each person to Curate for search engines and AI answers. Not the college register, which carries the registration number, kept off public pages since the restructure brief | the practitioners send their URLs; Claude Code adds them | to do |
+
+### The internal links reel. Checked 2026-12-10
+
+Frank sent an Instagram reel (many.talks.biz, 2026-11-23): "Claude now ranks
+you on Google by fixing your internal links", read from its caption. **Item
+22 is what it adds; the rest is worth knowing so it is not re-litigated.**
+
+- **Sound:** internal links matter, and John Mueller has said so. The study
+  it cites is Zyppy's, 2022: 23 million internal links across 1,800 sites,
+  pages with more links getting more Google traffic. **A correlation**: pages
+  that already do well also attract links. Its stronger finding is **varied
+  anchor wording**, which is why item 22 words each link as that page's own
+  query rather than repeating one phrase.
+- **The "about 40 links, then traffic drops" tip** is the same study's
+  correlation. This site's menus and footer link every page from every page,
+  which is not what it measured. Read it as "do not stuff body copy with
+  links", never as a cap to engineer toward.
+- **The "SEO connector" is a funnel** ("Comment BOOST and I'll send you the
+  link"). Not needed: Search Console access, item 18, plus the claude-seo
+  plugin already installed, does the same job. Windsor.ai, the one analytics
+  connector in the session, holds only Instagram, checked 2026-12-10.
+- **What applies here:** the site's link structure is complete, every page
+  within three clicks since CH-010. What it lacks is links **in body copy**
+  pointing at the pages that need a push, and Search Console's positions are
+  what choose those pages. Rich text links render everywhere, so an editor can
+  add one in the Studio.
+
+### GEO, where it stands. 2026-12-10
+
+Frank asked what else GEO needs. **Checked on production the same day:**
+robots.txt blocks only /studio, /login and /api, and GPTBot, OAI-SearchBot,
+ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Perplexity-User,
+bingbot, Googlebot, Applebot, CCBot and meta-externalagent each get a 200 on a
+service page. That tests the user agent only; a firewall rule checking
+crawler IPs would not show.
+
+**Done on the site:** llms.txt lists every page; every word is readable
+without a click; markup on every page type; Bing, which ChatGPT search and
+Copilot answer from, is told on every publish; the neighbourhoods are in
+visible text on /contact and /cafe.
+
+**What moves it from here is mostly off the site.** Ahrefs' study of 75,000
+brands, May 2025, found mentions of a brand across the web tracked AI Overview
+visibility more closely than any link measure, and its December 2025
+follow-up found the same for ChatGPT and AI Mode. A correlation, but it is the
+strongest one anyone has published, and "best X near me" answers are built
+from listings, reviews and roundups. So: items 17 and 21 for mentions and
+reviews, 19 to measure, 23 to tie each practitioner to Curate. **On the
+site**, the lever left is content that answers the questions people ask: the
+blog, item 4, and the service page openings, item 13, deferred by Frank.
+
+**Not worth doing:** FAQPage markup, CH-101; treating llms.txt as a lever,
+since Google ignores it and it stays only because it costs nothing; and any
+"3.2x" style figure without a primary source.
 
 ### Complimentary consults and product assessments. Built 2026-11-26
 

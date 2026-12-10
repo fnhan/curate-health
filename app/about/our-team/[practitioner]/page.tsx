@@ -60,11 +60,23 @@ const CTA_TARGETS: Record<string, string> = {
   curateLifestyleProgram: "/our-programs/curate-lifestyle",
 };
 
-/** The first name, for "Book with Ariel" and "Services Ariel offers". */
-function firstName(name: string) {
-  const parts = name.replace(/^Dr\.?\s+/i, "").split(/\s+/);
+/**
+ * What the page calls them, in "Book with Ariel" and "Services Ariel offers".
+ *
+ * A doctor is "Dr. Leong", never the first name. Frank, 2026-12-10: the
+ * heading read "Services Eric offers", and he asked for "Services Dr. Leong
+ * offers" and the same for every doctor. The Book button follows, so the one
+ * page does not call the same person two things.
+ */
+function callName(name: string) {
+  const isDoctor = /^Dr\.?\s+/i.test(name);
+  const parts = name.replace(/^Dr\.?\s+/i, "").trim().split(/\s+/);
+  if (isDoctor && parts[0]) return `Dr. ${parts[parts.length - 1]}`;
   return parts[0] || name;
 }
+
+/** The section a program card names under its title, as a treatment names its category. */
+const PROGRAMS_LABEL = "Our Programs";
 
 function fetchPractitioner(slug: string) {
   return sanityFetch<PRACTITIONER_BY_SLUG_QUERY_RESULT>({
@@ -113,6 +125,7 @@ export default async function PractitionerPage(props: {
     bookingCtaLabel,
     bookingCtaTarget,
     provides,
+    runs,
   } = person;
 
   // This page only renders for someone switched on, so the record is active;
@@ -129,8 +142,28 @@ export default async function PractitionerPage(props: {
       : bookingCtaTarget
         ? CTA_TARGETS[bookingCtaTarget]
         : undefined;
-  const services = (provides ?? []).filter((t) => t.title && t.slug);
-  const given = firstName(name!);
+  // Treatments they provide, then programs they run, one list of cards. A
+  // program links to its page under /our-programs and names that section
+  // where a treatment names its category.
+  const services = [
+    ...(provides ?? [])
+      .filter((t) => t.title && t.slug)
+      .map((t) => ({
+        key: `treatment-${t.slug}`,
+        title: t.title!,
+        href: treatmentPath(t.serviceSlug, t.slug!),
+        group: t.serviceName,
+      })),
+    ...(runs ?? [])
+      .filter((p) => p.title && p.slug && p.pageLive)
+      .map((p) => ({
+        key: `program-${p.slug}`,
+        title: p.title!,
+        href: `/our-programs/${p.slug}`,
+        group: PROGRAMS_LABEL,
+      })),
+  ];
+  const given = callName(name!);
 
   return (
     <>
@@ -283,9 +316,9 @@ export default async function PractitionerPage(props: {
               </h2>
               <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {services.map((service) => (
-                  <li key={service.slug}>
+                  <li key={service.key}>
                     <Link
-                      href={treatmentPath(service.serviceSlug, service.slug!)}
+                      href={service.href}
                       className="group flex h-full items-center justify-between gap-4 border border-border bg-white p-6 transition-colors hover:bg-platinum/40"
                     >
                       <span className="space-y-1">
@@ -297,9 +330,9 @@ export default async function PractitionerPage(props: {
                         >
                           {service.title}
                         </span>
-                        {service.serviceName ? (
+                        {service.group ? (
                           <span className="block text-sm text-muted-foreground">
-                            {service.serviceName}
+                            {service.group}
                           </span>
                         ) : null}
                       </span>

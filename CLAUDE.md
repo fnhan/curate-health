@@ -137,17 +137,30 @@ Three pages answered most questions and left out the next one. Frank's go,
   CH-025, and the class Events already named the clinic as their location, so
   the page now says what its markup said.
 - **/cafe/menu ends on the cafe's hours, address and phone**, the same
-  `CafeHours` block as /cafe so the two cannot disagree. **On the dark green
-  with white text, Frank's call on 2026-12-03**: it shipped on platinum and ran
-  straight into the survey block, which is platinum too and closes every page.
+  `CafeHours` block as /cafe so the two cannot disagree. **On the olive green
+  with white text, Frank's call on 2026-12-10**: "the same green used in the
+  newsletter banner". It shipped on platinum and ran straight into the survey
+  block, which is platinum too and closes every page, then spent a week on the
+  dark green because "olive" was misread, below. The newsletter band's own
+  pairing, so the two olive bands either side of the survey block match.
   **Without its neighbourhood sentence**: that sentence is main content on
   /cafe, the page the cafe's Google listing opens, and a third copy starts to
   read as places repeated for search. `catchment={false}` turns it off; /cafe
   keeps it.
 
-  **Frank's colour words**: "olive" is `primary`, the dark green, and "light
-  green" is `platinum`. Read them that way, since neither word is a token in
-  the theme.
+  **White on that green is 3.4 to 1**, measured; dark green on it is 3.9.
+  Both clear the 3 to 1 the two headings need and miss the 4.5 the 16px
+  lines need, the same gap the newsletter band had in the Owner.com note
+  below, where only the heading's size could fix it. Told to Frank with the
+  change.
+
+  **Frank's colour words, corrected 2026-12-10**: "olive" is `secondary`, the
+  green of the newsletter band and of the section menus, which this file calls
+  sage. "Dark green" is `primary`, and "light green" is `platinum`. The first
+  reading put olive on `primary`, the dark green, and shipped it, so he had to
+  ask twice. **When a colour word is not a theme token, find an element on the
+  site that already wears it**, as he did by naming the newsletter band, and
+  read the token off that.
 - **Dr. Leong's canonical line is on his own page**, under his credentials, in
   `distinction`, a new field on the practitioner record that only he fills.
   His bio, which is out of scope, is untouched.
@@ -179,6 +192,49 @@ physician saves it under its real name. **Replacing the form on the Curate
 Lifestyle page moves this button with it**, which is what the field's
 description always promised and the code never did. The page address stays
 only as the fallback for a Curate Lifestyle page with no form on it.
+
+**Live since #320, 2026-12-10**: the button's address on production is
+Frank's URL exactly.
+
+### Doctors are "Dr. Leong", and Dr. Leong runs Curate Lifestyle. 2026-12-10
+
+**A practitioner page calls a doctor "Dr. Surname", never the first name.**
+Frank: "change his 'Services Eric offers' to 'Services Dr. Leong offers',
+make sure to do that for all Doctors." `callName` in the practitioner page
+does it, for the Services heading and for the Book button, so one page does
+not call the same person two things: "Book with Dr. Nhan", "Services Dr.
+Gabriele offers". Everyone else keeps the first name. `audit-practitioners.js`
+looks for the button by the same rule.
+
+**Dr. Leong's offering is the Curate Lifestyle program, not Nutritional
+Counselling.** Frank, the same day. Two writes in transaction
+`j1iLHZc8TpZPCoFkzcPBBg`, after
+`sanity-backup-2026-12-10-before-leong-program-and-classes-note-documents.tar.gz`:
+he came off Nutritional Counselling's practitioners, which Dr. Gabriele and
+Dr. Nhan still provide, and went onto the Practitioners list of the Curate
+Lifestyle **program document**, "Shared | Programs" in the Studio.
+
+**That document was CH-104 groundwork that nothing read**, and its
+Practitioners field says "Who delivers this program", which is exactly this,
+so no schema change was needed. The practitioner query now asks which
+programs list them, the same direction as treatments, and the page shows each
+as a card under the Services heading, titled as the program's page is and
+named "Our Programs" where a treatment names its category. **A program is
+shown only when its page exists**: `/our-programs/{slug}`, and the only page
+there a program has is the Curate Lifestyle one, rendered from the
+`serviceLifestyle` document of the same slug, so `pageLive` checks for that
+document. Essential Series and Master Health Blueprint have documents and no
+pages, and adding a practitioner to either shows nothing rather than a link to
+a 404.
+
+**`provides` reads the practitioners list, not `references()`.** A treatment
+also points at a practitioner through `consultPractitioner`, since #314, and
+`references()` counts that as providing it. The two gave the same answer on
+the day, checked for all eight practitioners, so nothing moved.
+
+**Between the write and the deploy his page offered nothing**, since
+Nutritional Counselling had gone and the program needs the code. Accurate,
+and short.
 
 ### One business name, and the llms.txt opening. 2026-11-26
 
@@ -1869,10 +1925,14 @@ than anything here.
 - **How many people the yoga and Tai Chi classes take.** Pilates says 12,
   which is his number from 2026-10-13. The other two are left empty rather
   than guessed from it.
-- **Whether the standing note is right for all three.** "Mats are provided,
-  and you are welcome to bring your own" and "Wear workout clothes and bring
-  layers for the weather" are his Outdoor Pilates facts applied to the whole
-  page.
+- ~~**Whether the standing note is right for all three.**~~ **Settled by
+  Frank's own edit, 2026-12-10**: the second line is his, "Comfortable
+  activewear is recommended, and layers for the weather.", in place of "Wear
+  workout clothes and bring layers for the weather". Transaction
+  `j1iLHZc8TpZPCoFkzcPBBg`; `apply-class-schedule.js` carries it too, so a
+  re-run does not revert it. **The Outdoor Pilates page still says "Workout
+  clothes, and layers you can add or peel off"** in its own section; he named
+  /classes only, so it was left and mentioned to him.
 - Whether the Classes entry should also go in the footer Resources list,
   beside Contact, Products, Cafe and Blog. The menu has it; the footer does
   not, and that list carries no gate of its own, so it would need one.

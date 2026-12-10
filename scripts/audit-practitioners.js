@@ -168,11 +168,16 @@ async function main() {
      */
     const flattened = html.replace(/<!--[\s\S]*?-->/g, "");
     /*
-     * The button reads "Book with Ariel", not "Book with Ariel Zohar". The
-     * mockup uses the first name, and the honorific is dropped with it, so
-     * Dr. Frank Nhan's button says "Book with Frank".
+     * The button reads "Book with Ariel", not "Book with Ariel Zohar": the
+     * mockup uses the first name. A doctor is "Dr. Nhan", never the first
+     * name, since 2026-12-10, Frank's call; the same rule as callName in the
+     * page.
      */
-    const given = person.name.replace(/^Dr\.?\s+/i, "").split(/\s+/)[0];
+    const isDoctor = /^Dr\.?\s+/i.test(person.name);
+    const nameParts = person.name.replace(/^Dr\.?\s+/i, "").trim().split(/\s+/);
+    const given = isDoctor
+      ? `Dr. ${nameParts[nameParts.length - 1]}`
+      : nameParts[0];
     const hasBookButton = flattened.includes(`Book with ${given}`);
     const hasCtaLabel = person.bookingCtaLabel
       ? flattened.includes(person.bookingCtaLabel)

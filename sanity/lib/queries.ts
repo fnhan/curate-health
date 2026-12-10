@@ -502,8 +502,10 @@ export const OUR_STORY_PAGE_QUERY = groq`*[_type == "ourStory" && pageActive == 
  * state until someone confirms it, not a gap to fill from the bio.
  *
  * Services are derived from the other end of the relationship: a treatment
- * lists who provides it, and this asks which treatments point back. There is
- * deliberately no field on the practitioner holding the same fact.
+ * lists who provides it, and this asks which treatments point back. A program
+ * does the same, which is how Dr. Leong's page offers the Curate Lifestyle
+ * program, Frank's call on 2026-12-10. There is deliberately no field on the
+ * practitioner holding the same fact.
  */
 export const PRACTITIONER_BY_SLUG_QUERY = groq`
 *[_type == "practitioner" && isActive == true && slug.current == $slug][0]{
@@ -534,12 +536,27 @@ export const PRACTITIONER_BY_SLUG_QUERY = groq`
   // destination is the referral form. Read off that page, so replacing the
   // form there moves this button with it.
   "referralForm": *[_type == "serviceLifestyle" && slug.current == "curate-lifestyle"][0].referral_form_pdf.asset->{ url, originalFilename },
-  "provides": *[_type == "treatments" && isActive == true && references(^._id)]
+  // The practitioners list itself, not references(): a treatment also points
+  // at a practitioner through consultPractitioner, whose consult it offers,
+  // and that is not the same as providing it.
+  "provides": *[_type == "treatments" && isActive == true && ^._id in practitioners[]._ref]
     | order(title asc){
       title,
       "slug": treatmentSlug.current,
       "serviceSlug": service->slug.current,
       "serviceName": service->title
+    },
+  // The programs they run, from the program document's own Practitioners
+  // list, the same direction as a treatment's. A program's page is
+  // /our-programs/{slug}, and the only one that exists is the Curate
+  // Lifestyle page, which renders from the serviceLifestyle document of the
+  // same slug, so pageLive is whether that document is there. A program
+  // without a page is left off rather than linked to a 404.
+  "runs": *[_type == "program" && isActive != false && ^._id in practitioners[]._ref]
+    | order(title asc){
+      title,
+      "slug": slug.current,
+      "pageLive": count(*[_type == "serviceLifestyle" && slug.current == ^.slug.current]) > 0
     },
   ${SEO_QUERY}
 }`;

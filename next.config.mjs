@@ -191,6 +191,30 @@ const nextConfig = {
         destination: "/our-programs/curate-lifestyle-program",
         statusCode: 301,
       },
+
+      // ===================================================================
+      // THE LEGAL PAGES MOVED UNDER /legal ON 2025-01-05, WITHOUT REDIRECTS
+      //
+      // All three old addresses were in the sitemap until then, and had
+      // answered 404 ever since. Found 2026-12-10 because the services
+      // survey's privacy link still points at /privacy, which is in Youform
+      // rather than this repository.
+      // ===================================================================
+      {
+        source: "/privacy",
+        destination: "/legal/privacy-and-cookies",
+        statusCode: 301,
+      },
+      {
+        source: "/terms-of-use",
+        destination: "/legal/terms-of-use",
+        statusCode: 301,
+      },
+      {
+        source: "/accessibility",
+        destination: "/legal/accessibility",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

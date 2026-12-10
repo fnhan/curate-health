@@ -41,10 +41,11 @@ index) never appears here.
 | 17 | **Listings and mentions**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone. **Then earned mentions**: local "best of" lists and neighbourhood press, BlogTO and the like for the cafe. AI answers to "best X near me" are assembled from exactly these, see "GEO, where it stands" below | Frank or the agency | to do |
 | 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read | Frank | to do |
 | 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears **and which sites each answer cites**: those citations are the list of places to be mentioned, item 17. Same questions monthly | Frank | to do |
-| 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting). (The "Take The Survey" popup was blank because the CSP blocked Youform, fixed 2026-12-10) | Frank | low priority |
+| 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting) | Frank | low priority |
 | 21 | **Curate Cafe**, from Owner.com's grader. **In Google, Frank's:** more reviews; checking the listing's menu link points at `/cafe/menu`; pasting the revised description with matcha and coffee. **The site's part is done**: the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
 | 22 | **Internal links to pages almost on page one**, from the reel Frank sent on 2026-12-10. From Search Console, the pages sitting at positions 4 to 20; then one link in the body copy of the strongest related page to each, worded as the page's own query. Every blog post from item 4 ships linked to its service and practitioner pages, and linked back from them. **Needs 18**; no extra connector, see "The internal links reel" below | Claude Code, after 18 | waiting on 18 |
 | 23 | **Practitioners' own profiles**: each practitioner's LinkedIn and other public professional profiles name Curate Health and link to their page here, and their page's `Person` markup lists those profiles in `sameAs`, which is empty for all seven today. Ties each person to Curate for search engines and AI answers. Not the college register, which carries the registration number, kept off public pages since the restructure brief | the practitioners send their URLs; Claude Code adds them | to do |
+| 24 | **The services survey's own text, in Youform**, which every visitor can reach again since the survey dialog was fixed on 2026-12-10: the privacy link prints its address twice; "Pilaties" and "Yoga Thearpy"; the wellness question is titled "Mental Health and Emotional Wellness"; two exclamation marks on the thank-you screen; the OHIP line differs from the house wording; Master Health Blueprint, which has no page, is named in seven results; and the metabolic result promises to "stabilize blood sugar". See "The survey dialog opened empty" below | Frank | to do |
 
 ### The internal links reel. Checked 2026-12-10
 
@@ -182,6 +183,39 @@ by" panels hidden in the page list every appointment Jane sells** and prove
 nothing about the link. **The appointment the link selects is the one element
 carrying `aria-expanded="true"`.** All seven links above were read that way on
 2026-11-26.
+
+### The survey dialog opened empty. Fixed 2026-12-10
+
+**"Take The Survey", in the band that closes every page, opened an empty
+dark green box from 2026-09-12 to 2026-12-10.** The dialog frames the Youform
+survey, and CH-012's security policy had no `frame-src` entry for
+`app.youform.com`, so the browser blocked it and said so only in the console.
+`YOUFORM` in `lib/security-headers.mjs` is the fix, which shipped in #325.
+
+**Why the inventory missed it, which is the lesson.** The CH-012 allowlist was
+read off rendered HTML and what runs in the browser on load, and the iframe is
+in neither: Radix renders a dialog's content only once it opens. **Anything
+shown behind a click has to be clicked to be found**, and the audit reads
+headers, so it never could.
+
+**The survey is Frank's, in Youform, and it is current**: 33 blocks that ask
+what brings someone in, name the practitioners for each answer and mention the
+Curate Lifestyle Program, then ask for a name and phone number for a
+complimentary consult. It was read off the form's own definition rather than
+by clicking through, and **nobody here has gone past the first screen of it**:
+reaching the thank-you screen means sending Frank's team a fake lead. So two
+things are unverified, the six second redirect to /contact the thank-you
+screen is set to do, and whether it lands inside the dialog.
+
+**It collects health information.** A name, a phone number and the conditions
+someone chooses, held by Youform. That had stopped with the dialog in
+September and resumes with this fix.
+
+**Its privacy link went to /privacy, a 404.** The legal pages moved under
+`/legal` on 2025-01-05 without redirects, so `/privacy`, `/terms-of-use` and
+`/accessibility`, all three in the sitemap until then, have 301s in
+`next.config.mjs` now. The link text, which prints the address twice, is
+Youform's, item 24.
 
 ### Small page facts, item 16. Done 2026-12-03
 

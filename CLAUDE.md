@@ -190,7 +190,7 @@ carrying `aria-expanded="true"`.** All seven links above were read that way on
 dark green box from 2026-09-12 to 2026-12-10.** The dialog frames the Youform
 survey, and CH-012's security policy had no `frame-src` entry for
 `app.youform.com`, so the browser blocked it and said so only in the console.
-`YOUFORM` in `lib/security-headers.mjs` is the fix.
+`YOUFORM` in `lib/security-headers.mjs` is the fix, which shipped in #325.
 
 **Why the inventory missed it, which is the lesson.** The CH-012 allowlist was
 read off rendered HTML and what runs in the browser on load, and the iframe is
@@ -1195,7 +1195,11 @@ integration is added, add its origin in the same change.
 | `www.gstatic.com`                                                    | Mux player's Cast SDK      |
 | `www.google.com`, `maps.google.com`                                  | the map on /contact        |
 | `formspree.io`                                                       | contact and programs forms |
-| `app.youform.com`, frame-src only                                    | the survey dialog, from 2026-12-10 |
+| `app.youform.com`                                                   | the Take The Survey popup, frame-src only |
+
+**Youform was missing until 2026-12-10**, so the Take The Survey popup on every
+page opened blank from the day this policy shipped. The audit reads headers and
+cannot see a frame being refused, which is the paragraph below in practice.
 
 **PostHog is deliberately absent.** It is proxied through `/ingest` by the
 rewrites, so it is same-origin and `'self'` covers it. Adding

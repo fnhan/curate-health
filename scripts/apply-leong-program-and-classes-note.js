@@ -13,9 +13,10 @@
  *    this half shows nowhere until then. The field is already in the schema,
  *    so there is no "Unknown field" in the Studio.
  *
- * 2. And he comes off Nutritional Counselling, which shows straight away:
- *    that page stops listing him, and his own page drops it within the hour.
- *    Dr. Gabriele and Dr. Nhan stay on it.
+ * 2. REMOVED. It took him off Nutritional Counselling, which was a misreading:
+ *    Frank meant his own page, not the treatment's, and put him back the same
+ *    day. apply-leong-keep-nutrition.js restores him and leaves the treatment
+ *    off his page instead. Left in, a re-run would take him off again.
  *
  * 3. The second line of the /classes note, in Frank's words: "Comfortable
  *    activewear is recommended, and layers for the weather." It replaces
@@ -125,30 +126,7 @@ function copyProblems(text) {
     }
   }
 
-  // 2. Nutritional Counselling does not.
-  if (docs.nutrition) {
-    const refs = docs.nutrition.refs ?? [];
-    if (!refs.includes(LEONG)) {
-      report.push("  Nutritional Counselling: already without Dr. Leong.");
-    } else if (refs.length !== 3) {
-      problems.push(
-        `Nutritional Counselling lists ${JSON.stringify(docs.nutrition.names)}, expected three`
-      );
-    } else {
-      report.push("  Nutritional Counselling, Practitioners");
-      report.push(`    was  ${docs.nutrition.names.join(", ")}`);
-      report.push(
-        `    now  ${docs.nutrition.names.filter((n) => n !== "Dr. Eric Leong").join(", ")}`
-      );
-      mutations.push({
-        patch: {
-          id: NUTRITION,
-          ifRevisionID: docs.nutrition._rev,
-          unset: [`practitioners[_ref=="${LEONG}"]`],
-        },
-      });
-    }
-  }
+  // 2. Removed, see the note at the top: Nutritional Counselling keeps him.
 
   // 3. The /classes note.
   if (docs.schedule) {

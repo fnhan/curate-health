@@ -181,6 +181,16 @@ export default defineType({
     }),
     // No "Services Offered" field, deliberately. See the note at the bottom of
     // this file: it is derived from the service pages rather than typed twice.
+    // The one exception is what to leave out, below.
+    defineField({
+      name: "hiddenServices",
+      title: "Left Off Their Page",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "treatments" }] }],
+      description:
+        "Services that list this practitioner, so they still appear on that service's page, but that are not shown under Services on their own page. Dr. Leong is listed on Nutritional Counselling, and his page offers the Curate Lifestyle program instead. Leave empty to show every service that lists them.",
+      validation: (Rule) => Rule.unique().error("That service is listed twice"),
+    }),
     defineField({
       name: "janeBookingUrl",
       title: "Jane Booking URL",

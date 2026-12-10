@@ -538,8 +538,11 @@ export const PRACTITIONER_BY_SLUG_QUERY = groq`
   "referralForm": *[_type == "serviceLifestyle" && slug.current == "curate-lifestyle"][0].referral_form_pdf.asset->{ url, originalFilename },
   // The practitioners list itself, not references(): a treatment also points
   // at a practitioner through consultPractitioner, whose consult it offers,
-  // and that is not the same as providing it.
-  "provides": *[_type == "treatments" && isActive == true && ^._id in practitioners[]._ref]
+  // and that is not the same as providing it. Less any the record leaves off
+  // this page while staying on the treatment's own, which is Dr. Leong and
+  // Nutritional Counselling. The coalesce matters: with the field empty,
+  // "in" an empty value is null rather than false, and would drop every row.
+  "provides": *[_type == "treatments" && isActive == true && ^._id in practitioners[]._ref && !(_id in coalesce(^.hiddenServices[]._ref, []))]
     | order(title asc){
       title,
       "slug": treatmentSlug.current,

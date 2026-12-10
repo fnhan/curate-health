@@ -6225,6 +6225,28 @@
         },
         "optional": true
       },
+      "hiddenServices": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "_key": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "rest": {
+              "type": "inline",
+              "name": "treatments.reference"
+            }
+          }
+        },
+        "optional": true
+      },
       "janeBookingUrl": {
         "type": "objectAttribute",
         "value": {

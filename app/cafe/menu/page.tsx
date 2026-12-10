@@ -337,14 +337,21 @@ export default async function CafeMenuPage() {
         answered neither. The same block as /cafe, so the two cannot disagree,
         without its neighbourhood sentence, which belongs to /cafe.
 
-        On the dark green, white text, Frank's call on 2026-12-03. It shipped
-        on platinum and ran straight into the survey block, which is platinum
-        too and follows the page everywhere. He calls this green olive.
+        On the olive green, Frank's call on 2026-12-10: "the same green used
+        in the newsletter banner", which is the theme's secondary, the colour
+        this codebase calls sage. It shipped on platinum, which ran straight
+        into the survey block, platinum too and on every page, then went to
+        the dark green for a week on a misreading of "olive".
+
+        Black text, from his "dark green or even black" the same day, because
+        it is the one that reads: 6.2 to 1 on this green, where dark green is
+        3.9 and white 3.4, and the hours and address are 16px, which needs
+        4.5. The home page's cafe section is black on its photograph too.
       */}
       <CafeHours
         siteSettings={siteSettings}
         catchment={false}
-        className="bg-primary text-white"
+        className="bg-secondary text-black"
       />
     </div>
   );

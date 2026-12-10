@@ -63,9 +63,12 @@ const INTRO = [
   "Each one is booked as a single place rather than a term, so you can come to one class or to all of them. Booking opens a couple of weeks ahead.",
 ].join(PARAGRAPH_BREAK);
 
+// The second line is Frank's wording from 2026-12-10, applied to the dataset
+// by apply-leong-program-and-classes-note.js. It is here too so a re-run of
+// this script does not put the old line back.
 const NOTE = [
   "Mats are provided, and you are welcome to bring your own.",
-  "Wear workout clothes and bring layers for the weather.",
+  "Comfortable activewear is recommended, and layers for the weather.",
 ].join(LINE_BREAK);
 
 /** The entry in the main menu. "Classes", not "Class Schedule": a menu

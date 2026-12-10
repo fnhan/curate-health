@@ -137,17 +137,30 @@ Three pages answered most questions and left out the next one. Frank's go,
   CH-025, and the class Events already named the clinic as their location, so
   the page now says what its markup said.
 - **/cafe/menu ends on the cafe's hours, address and phone**, the same
-  `CafeHours` block as /cafe so the two cannot disagree. **On the dark green
-  with white text, Frank's call on 2026-12-03**: it shipped on platinum and ran
-  straight into the survey block, which is platinum too and closes every page.
-  **Without its neighbourhood sentence**: that sentence is main content on
-  /cafe, the page the cafe's Google listing opens, and a third copy starts to
-  read as places repeated for search. `catchment={false}` turns it off; /cafe
-  keeps it.
+  `CafeHours` block as /cafe so the two cannot disagree. **On the olive green
+  with black text, Frank's call on 2026-12-10**: "the same green used in the
+  newsletter banner". It shipped on platinum and ran straight into the survey
+  block, which is platinum too and closes every page, then spent a week on the
+  dark green because "olive" was misread, below. **Without its neighbourhood
+  sentence**: that sentence is main content on /cafe, the page the cafe's
+  Google listing opens, and a third copy starts to read as places repeated
+  for search. `catchment={false}` turns it off; /cafe keeps it.
 
-  **Frank's colour words**: "olive" is `primary`, the dark green, and "light
-  green" is `platinum`. Read them that way, since neither word is a token in
-  the theme.
+  **Black, because it is the text colour that reads on that green.** It went
+  up with white, the newsletter band's pairing, at 3.4 to 1, under the 4.5
+  that 16px hours and an address need. Frank, told the numbers: "let's do
+  dark green or even black". Dark green is 3.9, still under; black is 6.2.
+  The home page's cafe section is black too. The newsletter band itself
+  keeps white, which passes there only because its one line of text is a
+  24px heading, per the Owner.com note below.
+
+  **Frank's colour words, corrected 2026-12-10**: "olive" is `secondary`, the
+  green of the newsletter band and of the section menus, which this file calls
+  sage. "Dark green" is `primary`, and "light green" is `platinum`. The first
+  reading put olive on `primary`, the dark green, and shipped it, so he had to
+  ask twice. **When a colour word is not a theme token, find an element on the
+  site that already wears it**, as he did by naming the newsletter band, and
+  read the token off that.
 - **Dr. Leong's canonical line is on his own page**, under his credentials, in
   `distinction`, a new field on the practitioner record that only he fills.
   His bio, which is out of scope, is untouched.
@@ -179,6 +192,66 @@ physician saves it under its real name. **Replacing the form on the Curate
 Lifestyle page moves this button with it**, which is what the field's
 description always promised and the code never did. The page address stays
 only as the fallback for a Curate Lifestyle page with no form on it.
+
+**Live since #320, 2026-12-10**: the button's address on production is
+Frank's URL exactly.
+
+### Doctors are "Dr. Leong", and Dr. Leong runs Curate Lifestyle. 2026-12-10
+
+**A practitioner page calls a doctor "Dr. Surname", never the first name.**
+Frank: "change his 'Services Eric offers' to 'Services Dr. Leong offers',
+make sure to do that for all Doctors." `callName` in the practitioner page
+does it, for the Services heading and for the Book button, so one page does
+not call the same person two things: "Book with Dr. Nhan", "Services Dr.
+Gabriele offers". Everyone else keeps the first name. `audit-practitioners.js`
+looks for the button by the same rule.
+
+**His own page offers the Curate Lifestyle program, and Nutritional
+Counselling's page still lists him.** Frank, the same day, in two messages.
+The first, "Change Dr. Leong's offering to Curate Lifestyle Program page,
+instead of Nutritional Counselling", was read as taking him off the
+treatment, and transaction `j1iLHZc8TpZPCoFkzcPBBg` did that. His
+correction: "You can keep Dr. Leong's profile on nutritional counseling page.
+However, under his profile in offerings, make sure to have it [Curate]
+Lifestyle program instead of nutritional counseling." **"Instead of" was about
+his page, not the relationship.** Transaction `qTYE3zQ9yE3ORtFAb5nIQr`, after
+`sanity-backup-2026-12-10-before-leong-nutrition-restore-documents.tar.gz`,
+put him back where he was, between Dr. Gabriele and Dr. Nhan, with his
+original key, and set the one exception below.
+
+**`hiddenServices`, "Left Off Their Page" on the practitioner record**, lists
+services that name the person, so they stay on that service's page, but that
+their own page leaves out. Dr. Leong's holds Nutritional Counselling and
+nobody else's holds anything. It is the one break in "derived, not stored",
+and deliberately an exclusion rather than a list to type out: everyone's page
+still follows the services automatically. **The query needs the `coalesce`**:
+with the field empty, `_id in null` is null rather than false, and the filter
+would drop every service from every page.
+
+**The Curate Lifestyle card comes from the program document**: he is on the
+Practitioners list of the Curate Lifestyle **program document**, "Shared |
+Programs" in the Studio, written in `j1iLHZc8TpZPCoFkzcPBBg`.
+`apply-leong-program-and-classes-note.js` no longer carries its Nutritional
+Counselling removal, so a re-run cannot take him off again; the restore is
+`apply-leong-keep-nutrition.js`.
+
+**That document was CH-104 groundwork that nothing read**, and its
+Practitioners field says "Who delivers this program", which is exactly this,
+so no schema change was needed. The practitioner query now asks which
+programs list them, the same direction as treatments, and the page shows each
+as a card under the Services heading, titled as the program's page is and
+named "Our Programs" where a treatment names its category. **A program is
+shown only when its page exists**: `/our-programs/{slug}`, and the only page
+there a program has is the Curate Lifestyle one, rendered from the
+`serviceLifestyle` document of the same slug, so `pageLive` checks for that
+document. Essential Series and Master Health Blueprint have documents and no
+pages, and adding a practitioner to either shows nothing rather than a link to
+a 404.
+
+**`provides` reads the practitioners list, not `references()`.** A treatment
+also points at a practitioner through `consultPractitioner`, since #314, and
+`references()` counts that as providing it. The two gave the same answer on
+the day, checked for all eight practitioners, so nothing moved.
 
 ### One business name, and the llms.txt opening. 2026-11-26
 
@@ -1869,10 +1942,14 @@ than anything here.
 - **How many people the yoga and Tai Chi classes take.** Pilates says 12,
   which is his number from 2026-10-13. The other two are left empty rather
   than guessed from it.
-- **Whether the standing note is right for all three.** "Mats are provided,
-  and you are welcome to bring your own" and "Wear workout clothes and bring
-  layers for the weather" are his Outdoor Pilates facts applied to the whole
-  page.
+- ~~**Whether the standing note is right for all three.**~~ **Settled by
+  Frank's own edit, 2026-12-10**: the second line is his, "Comfortable
+  activewear is recommended, and layers for the weather.", in place of "Wear
+  workout clothes and bring layers for the weather". Transaction
+  `j1iLHZc8TpZPCoFkzcPBBg`; `apply-class-schedule.js` carries it too, so a
+  re-run does not revert it. **The Outdoor Pilates page keeps its own
+  wording**, "Workout clothes, and layers you can add or peel off": Frank,
+  asked, "No need to match". Do not align the two.
 - Whether the Classes entry should also go in the footer Resources list,
   beside Contact, Products, Cafe and Blog. The menu has it; the footer does
   not, and that list carries no gate of its own, so it would need one.

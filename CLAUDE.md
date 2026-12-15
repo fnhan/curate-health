@@ -4012,6 +4012,19 @@ no longer matches, per the dash sweep note.
 
 #### The Curate Lifestyle Program page honours its switch
 
+**It is switched back on, and live.** Read 2026-12-15: `isActive` is true on
+the program document (last edited 2026-11-01), and
+`/our-programs/curate-lifestyle-program` answers 200. Frank: "program page has
+been live for a long time now". Everything below still describes how the
+switch works; only the October state is out of date. The same day,
+`scripts/apply-curate-lifestyle-cohort.js`, transaction
+`4CSw36gKrwCvt85jIllltX` after
+`sanity-backup-2026-12-15-before-curate-lifestyle-cohort-documents.tar.gz`,
+set the check-ins to three each ("Nine Additional Check-Ins"), the group
+sessions to a 40 minute lecture and 20 minutes of discussion and Q&A, the
+Curate Lifestyle call to action to the third cohort with no date, and the
+/our-programs price to $800.
+
 `isActive` has been false since January and **five separate things ignored
 it**, so the page was live, linked, listed and searchable. Frank settled it on
 2026-10-19: the page is off.
@@ -4182,7 +4195,7 @@ https://claude.ai/artifact/L1bAhURkmArngbpyfmeLJ9
   last banned phrase was cleared: the breathwork quote read "Harnessing the
   power of my breath" and now reads "Working with my breath". Had they been
   real quotes, rewording would have been worse than leaving the break.
-- **The Curate Lifestyle Program page is switched off in the Studio** and has been since January, but its route never checks `isActive`, so the page is live and linked. Either the switch is wrong or the page is. Until Frank says, it stays out of IndexNow submissions.
+- ~~**The Curate Lifestyle Program page is switched off in the Studio** and has been since January, but its route never checks `isActive`, so the page is live and linked.~~ Settled: switched off on 2026-10-19, and found switched back on and live on 2026-12-15. See "The Curate Lifestyle Program page honours its switch".
 
 Three more things that came out of the same sweep and are waiting on him: the "FDA Approved" claim on Flowpresso is still live, CH-023; `/our-programs` offers to "submit claims on your behalf", which is direct billing and out of scope; and the Curate Lifestyle FAQ quotes "Over 80% of participants" with no source, which needs Dr. Leong.
 

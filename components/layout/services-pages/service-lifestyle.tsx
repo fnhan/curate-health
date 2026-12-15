@@ -819,8 +819,7 @@ export default function ServiceLifestyleContent({
             <div className="flex flex-col gap-6 bg-secondary p-6 text-white md:items-center md:justify-center md:gap-12 md:p-16">
               <div className="space-y-4 md:px-4">
                 <LargeText className="text-light mx-auto max-w-lg text-center text-base md:text-lg lg:text-2xl">
-                  Be Among the First to Experience Lifestyle Medicine at Curate
-                  Health
+                  Join the Next Cohort of Curate Lifestyle
                 </LargeText>
                 <p className="max-w-[80ch] text-pretty text-center text-sm font-light md:text-base">
                   {call_to_action}
@@ -830,7 +829,7 @@ export default function ServiceLifestyleContent({
                 asChild
                 className="mx-auto w-full max-w-xs rounded-none border border-white bg-white text-primary hover:bg-transparent hover:text-white md:w-fit"
               >
-                <a href="/contact">Join the Waitlist</a>
+                <a href="/contact">Save Your Spot</a>
               </Button>
               <p className="text-center text-sm md:text-base">
                 Want to refer a patient?{" "}

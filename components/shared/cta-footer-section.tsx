@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+import { SanityImage } from "@/components/shared/sanity-image";
 import { Button } from "@/components/ui/button";
 import { externalLinkProps } from "@/lib/links";
 
@@ -10,6 +9,8 @@ type CTAButton = {
 
 type CTAImage = {
   image: string | null;
+  /** The image object, so a crop or hotspot set in the Studio counts. */
+  imageSource?: unknown;
   alt: string | null;
 };
 
@@ -30,9 +31,10 @@ export default function CTASection({ ctaSection }: CTASectionProps) {
 
   return (
     <section className="relative h-full md:h-[calc(100vh-100px)]">
-      <Image
+      <SanityImage
         sizes="100vw"
         loading="lazy"
+        source={ctaSectionImage?.imageSource}
         src={ctaSectionImage?.image || ""}
         alt={ctaSectionImage?.alt || ""}
         width={1440}

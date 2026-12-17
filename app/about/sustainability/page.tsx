@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { PortableText } from "@portabletext/react";
@@ -7,6 +6,7 @@ import { AboutNavigation } from "@/components/layout/about-pages/about-navigatio
 import { AlternatingSections } from "@/components/shared/alternating-sections";
 import CtaFooterSection from "@/components/shared/cta-footer-section";
 import { portableTextComponents } from "@/components/shared/portable-text-components";
+import { SanityImage } from "@/components/shared/sanity-image";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { BCORP_PATH } from "@/lib/structured-data";
 import { SUSTAINABILITY_QUERY_RESULT } from "@/sanity.types";
@@ -26,15 +26,18 @@ export default async function SustainabilityPage() {
 
   return (
     <>
-      <Image
-        width={1920}
-        height={1080}
-        priority
-        sizes="100vw"
-        src={heroSection?.heroImage?.image || ""}
-        alt={heroSection?.heroImage?.alt || ""}
-        className="h-[400px] w-full object-cover md:h-[550px]"
-      />
+      {/* The same hero as /about/b-corp: `fill`, so the Studio's hotspot counts. */}
+      <div className="relative h-[400px] w-full md:h-[550px]">
+        <SanityImage
+          fill
+          priority
+          sizes="100vw"
+          source={heroSection?.heroImage?.imageSource}
+          src={heroSection?.heroImage?.image || ""}
+          alt={heroSection?.heroImage?.alt || ""}
+          className="object-cover"
+        />
+      </div>
       <AboutNavigation />
       <div className="bg-white py-14 md:py-32">
         <div className="container space-y-4 font-light text-primary md:space-y-6">

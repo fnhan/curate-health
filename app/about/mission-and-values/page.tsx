@@ -72,16 +72,22 @@ export default async function MissionAndValuesPage() {
 
   return (
     <>
-      <SanityImage
-        width={1920}
-        height={1080}
-        priority
-        sizes="100vw"
-        source={heroSection?.heroImage?.image}
-        src={heroSection?.heroImage?.image?.asset?.url || ""}
-        alt={heroSection?.heroImage?.alt || ""}
-        className="h-[400px] w-full object-cover md:h-[550px]"
-      />
+      {/*
+        `fill`, like the other About heroes. With a declared 1920x1080 the
+        Studio's hotspot only chose a 16:9 file, which the 400px band then
+        centre-cropped again; as object-position it is what the band shows.
+      */}
+      <div className="relative h-[400px] w-full md:h-[550px]">
+        <SanityImage
+          fill
+          priority
+          sizes="100vw"
+          source={heroSection?.heroImage?.image}
+          src={heroSection?.heroImage?.image?.asset?.url || ""}
+          alt={heroSection?.heroImage?.alt || ""}
+          className="object-cover"
+        />
+      </div>
       <AboutNavigation />
       {/*
         This page had no H1 at all, which CH-011 records. Every other page

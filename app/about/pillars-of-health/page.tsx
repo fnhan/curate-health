@@ -1,7 +1,6 @@
-import Image from "next/image";
-
 import { AboutNavigation } from "@/components/layout/about-pages/about-navigation";
 import Pillars from "@/components/layout/about-pages/pillars";
+import { SanityImage } from "@/components/shared/sanity-image";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { PILLARS_OF_HEALTH_QUERY_RESULT } from "@/sanity.types";
 import { sanityFetch } from "@/sanity/lib/client";
@@ -20,15 +19,18 @@ export default async function PillarsofHealth() {
 
   return (
     <>
-      <Image
-        width={1920}
-        height={1080}
-        priority
-        sizes="100vw"
-        src={heroSection?.heroImage?.image || ""}
-        alt={heroSection?.heroImage?.alt || ""}
-        className="h-[400px] w-full object-cover md:h-[550px]"
-      />
+      {/* The same hero as /about/b-corp: `fill`, so the Studio's hotspot counts. */}
+      <div className="relative h-[400px] w-full md:h-[550px]">
+        <SanityImage
+          fill
+          priority
+          sizes="100vw"
+          source={heroSection?.heroImage?.imageSource}
+          src={heroSection?.heroImage?.image || ""}
+          alt={heroSection?.heroImage?.alt || ""}
+          className="object-cover"
+        />
+      </div>
       <AboutNavigation />
       <section className="container flex flex-col gap-8 py-14 md:gap-20 md:py-20">
         <div className="space-y-4 font-light md:text-center">

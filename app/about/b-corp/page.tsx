@@ -32,11 +32,9 @@ import { BCORP_PAGE_QUERY } from "@/sanity/lib/queries";
  * also the /cafe shape Frank asked for on the menu page, with the title under
  * the photograph rather than over it.
  *
- * It uses SanityImage where the siblings still use a bare next/image, so a
- * crop or hotspot dragged in the Studio reaches this hero from the first day.
- * The other five are the same hole that was closed on the service and
- * treatment heroes on 2026-10-25, and are worth the same fix in their own
- * change rather than quietly inside this one.
+ * It uses SanityImage, so a crop or hotspot dragged in the Studio reaches
+ * this hero. The other About heroes were brought into line on 2026-12-17:
+ * the same `fill` box, the treatment hero pattern from 2026-10-25.
  */
 export default async function BcorpPage() {
   const page = await sanityFetch<BCORP_PAGE_QUERY_RESULT>({

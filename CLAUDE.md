@@ -35,7 +35,6 @@ index) never appears here.
 | 6 | **Newsletter safety net**: create a Formspree form and set `NEWSLETTER_FALLBACK_ENDPOINT` in Vercel. Until then a refused signup reaches only the Vercel log | Frank | to do |
 | 7 | **Vercel plan**: Hobby bars commercial use; Pro is his decision | Frank | open |
 | 8 | **Google Business Profile**: the primary category; whether a second listing exists for 989 Eglinton, per the CH-025 place id note; whether the old Downtown listing at 777 Bay still shows as open; the cafe as its own listing; the name reading "Curate Health" | the agency, or Frank | unverified |
-| 9 | **Housekeeping**: the five About children's heroes ignore a Studio crop; 6 Dependabot alerts, none in anything the live site runs. (Rich text links render everywhere, since 2026-10-20: all 26 `PortableText` call sites pass `portableTextComponents`, checked 2026-12-10) | Claude Code | low priority |
 | 13 | **Service page openings**: who provides it, what a first visit involves and how long it takes, how to book, on chiropractic, physiotherapy, massage, naturopathy, acupuncture and psychotherapy, plus the steps of an orthotics fitting. **The OHIP line is the Curate Lifestyle program's only**; these pages need a benefits line Frank confirms | Claude Code drafts, each practitioner signs off | **deferred by Frank 2026-11-26**, "Leave service page revamp to later" |
 | 14 | **Unsigned health claims** on those pages and in older meta descriptions, listed in the audit's content finding 4, for example "reducing the need for medication or surgery" and the cold plunge's "Reduce inflammation, boost recovery" | Claude Code drafts, practitioners sign off | deferred with 13 |
 | 17 | **Listings and mentions**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone. **Then earned mentions**: local "best of" lists and neighbourhood press, BlogTO and the like for the cafe. AI answers to "best X near me" are assembled from exactly these, see "GEO, where it stands" below | Frank or the agency | to do |
@@ -4077,6 +4076,19 @@ no longer matches, per the dash sweep note.
 
 #### The Curate Lifestyle Program page honours its switch
 
+**It is switched back on, and live.** Read 2026-12-15: `isActive` is true on
+the program document (last edited 2026-11-01), and
+`/our-programs/curate-lifestyle-program` answers 200. Frank: "program page has
+been live for a long time now". Everything below still describes how the
+switch works; only the October state is out of date. The same day,
+`scripts/apply-curate-lifestyle-cohort.js`, transaction
+`4CSw36gKrwCvt85jIllltX` after
+`sanity-backup-2026-12-15-before-curate-lifestyle-cohort-documents.tar.gz`,
+set the check-ins to three each ("Nine Additional Check-Ins"), the group
+sessions to a 40 minute lecture and 20 minutes of discussion and Q&A, the
+Curate Lifestyle call to action to the third cohort with no date, and the
+/our-programs price to $800.
+
 `isActive` has been false since January and **five separate things ignored
 it**, so the page was live, linked, listed and searchable. Frank settled it on
 2026-10-19: the page is off.
@@ -4247,7 +4259,7 @@ https://claude.ai/artifact/L1bAhURkmArngbpyfmeLJ9
   last banned phrase was cleared: the breathwork quote read "Harnessing the
   power of my breath" and now reads "Working with my breath". Had they been
   real quotes, rewording would have been worse than leaving the break.
-- **The Curate Lifestyle Program page is switched off in the Studio** and has been since January, but its route never checks `isActive`, so the page is live and linked. Either the switch is wrong or the page is. Until Frank says, it stays out of IndexNow submissions.
+- ~~**The Curate Lifestyle Program page is switched off in the Studio** and has been since January, but its route never checks `isActive`, so the page is live and linked.~~ Settled: switched off on 2026-10-19, and found switched back on and live on 2026-12-15. See "The Curate Lifestyle Program page honours its switch".
 
 Three more things that came out of the same sweep and are waiting on him: the "FDA Approved" claim on Flowpresso is still live, CH-023; `/our-programs` offers to "submit claims on your behalf", which is direct billing and out of scope; and the Curate Lifestyle FAQ quotes "Over 80% of participants" with no source, which needs Dr. Leong.
 
@@ -5219,9 +5231,15 @@ five thousand.
 
 **`@google/genai` is installed and imported nowhere on main.** Wajdy-E added it on 2026-04-25 with the search feature, and his unmerged AI chatbot pull request, #192, imports it in `app/api/brand-chat/route.ts`, so removing it would break that branch. It stays until Frank decides; the in-range update already cleared the protobufjs alerts it brought in.
 
-**ESLint is not set up.** `next lint` stops at its first-run configuration prompt, so `eslint-config-next` and everything under it is a tool nothing runs.
+**ESLint is not set up.** `next lint` stops at its first-run configuration prompt, so `eslint-config-next` and everything under it is a tool nothing runs. **It was uninstalled on 2026-12-17**, which took the critical `cross-spawn` alerts with it.
 
 **About 67 alerts are left after the update**, counted by matching the installed versions against each alert's range; GitHub recounts after merge. 25 are the Next.js ones that need version 16. The rest are inside the Sanity CLI and build tools and need larger Sanity upgrades. `decompress` and `parse-git-config` have no fix published.
+
+**Cleared 2026-12-17, 47 open alerts to 2**, Frank's "fix the housekeeping items". Sanity, `@sanity/vision` and `next-sanity` to the newest 6.x and 13.x, which brought `tar` 8, `vite` 8.4 and newer `undici` and `dompurify` through Sanity's own CLI. `zod` to 4, which needed `@hookform/resolvers` 5 and a newer `react-hook-form`: its only use is the hidden login form, tested on a local build. `sucrase` 3.35.1 no longer uses `glob` at all, so the `glob` override in package.json went too. The nine Dependabot pull requests close themselves once main has the versions.
+
+**`sanity-plugin-mux-input` stays at 5.2.0.** 5.4.3 brings `@videojs/react`, whose stylesheets use `@layer base`, and Tailwind fails the whole build on them. The plugin was in no alert, so holding it back costs nothing.
+
+**The two left are `minimatch` inside `@oclif/core`**, the plumbing of Sanity's command line tool, moderate, and fixable only by Sanity. Nothing a visitor loads runs it. Recount on GitHub after a merge rather than trusting `npm audit`, which spreads that one package across fifteen Sanity entries.
 
 ### Node 24, forced 2026-10-10
 

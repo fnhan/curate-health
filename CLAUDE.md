@@ -19,7 +19,7 @@ Site is 51 URLs in the sitemap as of 2026-09-19. Health and wellness clinic with
 
 ---
 
-## Outstanding work, as of 2026-12-10
+## Outstanding work, as of 2026-12-17
 
 **This is the list.** Frank asked on 2026-11-02 for outstanding work to be kept
 in one place. Update it in the same change that finishes or adds an item, and
@@ -29,7 +29,7 @@ index) never appears here.
 
 | # | Item | Whose | State |
 | --- | --- | --- | --- |
-| 1 | **Search Console**: Request indexing for `/services/physiotherapy`, `/products/custom-foot-orthotics`, `/services/recovery-sanctuary/outdoor-yoga-therapy` and `/blog`; Validate fix on the `/services/mental-health` duplicate and on Events "Missing field startDate" | Frank | to do |
+| 1 | **Search Console**: Request indexing for `/services/physiotherapy`, `/products/custom-foot-orthotics`, `/services/recovery-sanctuary/outdoor-yoga-therapy` and `/blog`; Validate fix on the `/services/mental-health` duplicate and on Events "Missing field startDate". **Claude Code clicks through them once Frank is signed in to Google inside the browser pane**, his go of 2026-12-17 | Claude Code, after Frank's sign-in | waiting on the sign-in |
 | 4 | **Blog**: a topic plan from what Toronto actually searches, then one substantial post per practitioner. Each needs that practitioner's sign-off | Claude Code drafts, practitioners sign off | not started |
 | 5 | **Photos**: Ariel Zohar's (1001x685, renders soft), Claire Kim's (a placeholder), and the compression stockings and foot orthotics cutouts (too small for a crisp share card) | Frank | to do |
 | 6 | **Newsletter safety net**: create a Formspree form and set `NEWSLETTER_FALLBACK_ENDPOINT` in Vercel. Until then a refused signup reaches only the Vercel log | Frank | to do |
@@ -41,9 +41,8 @@ index) never appears here.
 | 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read | Frank | to do |
 | 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears **and which sites each answer cites**: those citations are the list of places to be mentioned, item 17. Same questions monthly | Frank | to do |
 | 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting) | Frank | low priority |
-| 21 | **Curate Cafe**, from Owner.com's grader. **In Google, Frank's:** more reviews; checking the listing's menu link points at `/cafe/menu`; pasting the revised description with matcha and coffee. **The site's part is done**: the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
+| 21 | **Curate Cafe**, from Owner.com's grader: **more Google reviews**, which only asking regulars changes, never for anything in return. **Everything else is done**: the listing's menu link opens `/cafe/menu` and its revised description is up, Frank confirmed on 2026-12-17; on the site, the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
 | 22 | **Internal links to pages almost on page one**, from the reel Frank sent on 2026-12-10. From Search Console, the pages sitting at positions 4 to 20; then one link in the body copy of the strongest related page to each, worded as the page's own query. Every blog post from item 4 ships linked to its service and practitioner pages, and linked back from them. **Needs 18**; no extra connector, see "The internal links reel" below | Claude Code, after 18 | waiting on 18 |
-| 24 | **The services survey's own text, in Youform**, read again 2026-12-17. **Typos: Claude Code fixes them once Frank signs in to Youform in the browser pane**, his go of 2026-12-17: "Pilaties", "Yoga Thearpy", the privacy address printed twice, "yoga" listed twice under Flexibility and Balance, a lowercase "physiotherapist" under Longevity, and "i.e." for "e.g." in the autoimmune choice. **The rest waits on his yes**, listed under "The survey dialog opened empty" below | Frank decides, Claude Code edits | to do |
 
 ### The internal links reel. Checked 2026-12-10
 
@@ -217,34 +216,58 @@ September and resumes with this fix.
 **Its privacy link went to /privacy, a 404.** The legal pages moved under
 `/legal` on 2025-01-05 without redirects, so `/privacy`, `/terms-of-use` and
 `/accessibility`, all three in the sitemap until then, have 301s in
-`next.config.mjs` now. The link text, which prints the address twice, is
-Youform's, item 24.
+`next.config.mjs` now. **The survey links straight to
+`/legal/privacy-and-cookies` since 2026-12-17**, below.
 
-**Proposed 2026-12-17, waiting on Frank**, beyond the typos he has already
-approved:
+#### The survey's text, edited and published 2026-12-17
 
-- the privacy line names the policy once and links to
-  `/legal/privacy-and-cookies` itself, so it works whether or not the
-  redirects are live;
-- no exclamation marks on the thank-you screen, which has two;
-- the OHIP line in the eleven results that carry it in the house wording,
-  "partially covered by OHIP and most benefit programs (referral required)",
-  where it reads "partially OHIP-covered (referral required)";
-- the metabolic result drops "stabilize blood sugar and improve metabolic
-  function" for the line the other ten use, unless Dr. Leong signs off a
+Frank's go the same day. Every change, so any of them can be put back:
+
+- the privacy line reads "our Privacy and Cookies Policy", those words the
+  link, where it printed the old address twice after a spaced hyphen;
+- "Pilaties" and "Yoga Thearpy" corrected, the second "yoga" under
+  Flexibility and Balance gone, and "Physiotherapist" capitalised under
+  Longevity as it is everywhere else;
+- the eleven results that offer the Curate Lifestyle Program say "partially
+  covered by OHIP and most benefit programs (referral required)", where they
+  said "partially OHIP-covered", and the program's name links to
+  `/our-programs#curate-lifestyle`;
+- the six that name Master Health Blueprint link it to
+  `/our-programs#master-health-blueprint`;
+- the metabolic result, which follows the choice "Diabetes/metabolic disease
+  management", no longer promises to "stabilize blood sugar and improve
+  metabolic function". It uses the line the other ten use, "our team works
+  together to help you achieve your goals", until Dr. Leong signs off a
   stronger one;
-- Master Health Blueprint, named in six results, and the Curate Lifestyle
-  Program linked to their own sections;
-- optionally, the "Create your own Youform" button on the thank-you screen,
-  which only a paid Youform plan removes.
+- the thank-you screen lost its two exclamation marks.
 
-**Two lines of item 24 as first written were wrong.** Master Health Blueprint
-has no page of its own but a section on /our-programs,
+**"i.e." stays in the autoimmune choice**, Frank's call: "i.e.=e.g.".
+
+**The Curate Lifestyle page said "Covered by OHIP and most health benefit
+programs"**, dropping "partially", in `service-lifestyle.tsx`. It carries the
+house line since the same day, his go with the survey's.
+
+**Three readings of this survey were wrong, and all three the same way.**
+Master Health Blueprint has no page of its own but a section on /our-programs,
 `#master-health-blueprint`, and Frank pointed it out: it "does have a page".
-And the "Mental Health and Emotional Wellness" label is a leftover in the form's
+The "Mental Health and Emotional Wellness" label is a leftover in the form's
 data that visitors never see: a choice block shows its `question`, which reads
-"What aspects of wellness are you looking to improve?". **Read what a block
-displays before calling its text a defect.**
+"What aspects of wellness are you looking to improve?". And the "Create your
+own Youform" button proposed for removal was never on screen: the thank-you
+screen is set to Redirect, so it shows "Redirecting, please wait..." and opens
+/contact after six seconds, and the form's own Youform badge was already
+hidden. **Read what a block displays before calling its text a defect.**
+
+**How it was edited, for next time.** The builder keeps the form in a Pinia
+store called `form`, and `updateBlockProperty(blockId, field, value)` is the
+call its own text editor makes; the `sync` store saves the draft within two
+seconds. `GET /api/forms/jsx4s1rb`, signed in, returns `fields`, what is live,
+beside `draft_fields`, so the two can be compared before an edit and after:
+on the day they differed only in the fifteen screens meant to change, and in an
+empty `video` field the builder adds to the first screen on opening. "Publish
+form" makes the draft live. The live definition is `window.youForm.formBlocks`
+in the page at `app.youform.com/forms/jsx4s1rb`, which needs no sign-in, so a
+copy taken with curl is the backup and the check.
 
 ### Small page facts, item 16. Done 2026-12-03
 

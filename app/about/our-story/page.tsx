@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { AboutNavigation } from "@/components/layout/about-pages/about-navigation";
 import { AlternatingSections } from "@/components/shared/alternating-sections";
+import { SanityImage } from "@/components/shared/sanity-image";
 import { Button } from "@/components/ui/button";
 import { externalLinkProps } from "@/lib/links";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -25,14 +25,21 @@ export default async function OurStoryPage() {
   return (
     <>
       <section>
-        <Image
-          sizes="100vw"
-          src={heroSection?.heroImage?.image || ""}
-          alt={heroSection?.heroImage?.alt || ""}
-          width={1440}
-          height={344}
-          className="h-[344px] w-full object-cover md:h-[336px] lg:h-[344px]"
-        />
+        {/*
+          `fill` in a box of the old heights, the treatment hero pattern from
+          2026-10-25, so a hotspot set in the Studio becomes object-position.
+          With no crop or hotspot stored, the served file is unchanged.
+        */}
+        <div className="relative h-[344px] w-full md:h-[336px] lg:h-[344px]">
+          <SanityImage
+            fill
+            sizes="100vw"
+            source={heroSection?.heroImage?.imageSource}
+            src={heroSection?.heroImage?.image || ""}
+            alt={heroSection?.heroImage?.alt || ""}
+            className="object-cover"
+          />
+        </div>
         <AboutNavigation />
         <div className="bg-secondary">
           <div className="container">
@@ -47,8 +54,9 @@ export default async function OurStoryPage() {
       </section>
       <section className="bg-white">
         <div className="container flex flex-col items-center gap-7 py-14 md:gap-16 md:py-16 2xl:gap-20 2xl:py-24">
-          <Image
+          <SanityImage
             sizes="(min-width: 1536px) 160px, (min-width: 768px) 80px, 64px"
+            source={quoteSection?.quoteImage?.imageSource}
             src={quoteSection?.quoteImage?.image || ""}
             alt={quoteSection?.quoteImage?.alt || ""}
             width={160}
@@ -62,9 +70,10 @@ export default async function OurStoryPage() {
       </section>
       <AlternatingSections sections={additionalSections!} />
       <section className={`relative h-full md:h-[calc(100vh-100px)]`}>
-        <Image
+        <SanityImage
           sizes="100vw"
           loading="lazy"
+          source={ctaSection?.ctaSectionImage?.imageSource}
           src={ctaSection?.ctaSectionImage?.image || ""}
           alt={ctaSection?.ctaSectionImage?.alt || ""}
           width={1440}

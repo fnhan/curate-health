@@ -202,6 +202,14 @@ const nextConfig = {
         source: "/ingest/static/:path*",
         destination: "https://us-assets.i.posthog.com/static/:path*",
       },
+      // posthog-js asks its assets host, not its API host, for the
+      // project's settings at /array/{key}/config, read off posthog-js
+      // 1.465. Without this rule the catch-all below sends it to the API
+      // host instead.
+      {
+        source: "/ingest/array/:path*",
+        destination: "https://us-assets.i.posthog.com/array/:path*",
+      },
       {
         source: "/ingest/:path*",
         destination: "https://us.i.posthog.com/:path*",

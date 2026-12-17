@@ -44,8 +44,7 @@ index) never appears here.
 | 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting) | Frank | low priority |
 | 21 | **Curate Cafe**, from Owner.com's grader. **In Google, Frank's:** more reviews; checking the listing's menu link points at `/cafe/menu`; pasting the revised description with matcha and coffee. **The site's part is done**: the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
 | 22 | **Internal links to pages almost on page one**, from the reel Frank sent on 2026-12-10. From Search Console, the pages sitting at positions 4 to 20; then one link in the body copy of the strongest related page to each, worded as the page's own query. Every blog post from item 4 ships linked to its service and practitioner pages, and linked back from them. **Needs 18**; no extra connector, see "The internal links reel" below | Claude Code, after 18 | waiting on 18 |
-| 23 | **Practitioners' own profiles**: each practitioner's LinkedIn and other public professional profiles name Curate Health and link to their page here, and their page's `Person` markup lists those profiles in `sameAs`, which is empty for all seven today. Ties each person to Curate for search engines and AI answers. Not the college register, which carries the registration number, kept off public pages since the restructure brief | the practitioners send their URLs; Claude Code adds them | to do |
-| 24 | **The services survey's own text, in Youform**, which every visitor can reach again since the survey dialog was fixed on 2026-12-10: the privacy link prints its address twice; "Pilaties" and "Yoga Thearpy"; the wellness question is titled "Mental Health and Emotional Wellness"; two exclamation marks on the thank-you screen; the OHIP line differs from the house wording; Master Health Blueprint, which has no page, is named in seven results; and the metabolic result promises to "stabilize blood sugar". See "The survey dialog opened empty" below | Frank | to do |
+| 24 | **The services survey's own text, in Youform**, read again 2026-12-17. **Typos: Claude Code fixes them once Frank signs in to Youform in the browser pane**, his go of 2026-12-17: "Pilaties", "Yoga Thearpy", the privacy address printed twice, "yoga" listed twice under Flexibility and Balance, a lowercase "physiotherapist" under Longevity, and "i.e." for "e.g." in the autoimmune choice. **The rest waits on his yes**, listed under "The survey dialog opened empty" below | Frank decides, Claude Code edits | to do |
 
 ### The internal links reel. Checked 2026-12-10
 
@@ -93,9 +92,14 @@ visibility more closely than any link measure, and its December 2025
 follow-up found the same for ChatGPT and AI Mode. A correlation, but it is the
 strongest one anyone has published, and "best X near me" answers are built
 from listings, reviews and roundups. So: items 17 and 21 for mentions and
-reviews, 19 to measure, 23 to tie each practitioner to Curate. **On the
-site**, the lever left is content that answers the questions people ask: the
-blog, item 4, and the service page openings, item 13, deferred by Frank.
+reviews, and 19 to measure. **On the site**, the lever left is content that
+answers the questions people ask: the blog, item 4, and the service page
+openings, item 13, deferred by Frank.
+
+**No practitioner's LinkedIn or other personal profile goes on the site, not
+even in the markup's `sameAs`. Frank, 2026-12-17: "that's a bad idea".** It was
+item 23, proposed so search engines tie each person to Curate. Closed; do not
+raise it again.
 
 **Not worth doing:** FAQPage markup, CH-101; treating llms.txt as a lever,
 since Google ignores it and it stays only because it costs nothing; and any
@@ -217,6 +221,32 @@ September and resumes with this fix.
 `next.config.mjs` now. The link text, which prints the address twice, is
 Youform's, item 24.
 
+**Proposed 2026-12-17, waiting on Frank**, beyond the typos he has already
+approved:
+
+- the privacy line names the policy once and links to
+  `/legal/privacy-and-cookies` itself, so it works whether or not the
+  redirects are live;
+- no exclamation marks on the thank-you screen, which has two;
+- the OHIP line in the eleven results that carry it in the house wording,
+  "partially covered by OHIP and most benefit programs (referral required)",
+  where it reads "partially OHIP-covered (referral required)";
+- the metabolic result drops "stabilize blood sugar and improve metabolic
+  function" for the line the other ten use, unless Dr. Leong signs off a
+  stronger one;
+- Master Health Blueprint, named in six results, and the Curate Lifestyle
+  Program linked to their own sections;
+- optionally, the "Create your own Youform" button on the thank-you screen,
+  which only a paid Youform plan removes.
+
+**Two lines of item 24 as first written were wrong.** Master Health Blueprint
+has no page of its own but a section on /our-programs,
+`#master-health-blueprint`, and Frank pointed it out: it "does have a page".
+And the "Mental Health and Emotional Wellness" label is a leftover in the form's
+data that visitors never see: a choice block shows its `question`, which reads
+"What aspects of wellness are you looking to improve?". **Read what a block
+displays before calling its text a defect.**
+
 ### Small page facts, item 16. Done 2026-12-03
 
 Three pages answered most questions and left out the next one. Frank's go,
@@ -335,8 +365,9 @@ shown only when its page exists**: `/our-programs/{slug}`, and the only page
 there a program has is the Curate Lifestyle one, rendered from the
 `serviceLifestyle` document of the same slug, so `pageLive` checks for that
 document. Essential Series and Master Health Blueprint have documents and no
-pages, and adding a practitioner to either shows nothing rather than a link to
-a 404.
+page of their own, only a section each on /our-programs, such as
+`#master-health-blueprint`, so adding a practitioner to either shows nothing
+rather than a link to a 404.
 
 **`provides` reads the practitioners list, not `references()`.** A treatment
 also points at a practitioner through `consultPractitioner`, since #314, and

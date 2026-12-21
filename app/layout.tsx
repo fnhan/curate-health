@@ -124,8 +124,13 @@ export default async function RootLayout({
         {/*
           Moved out of here and behind a pathname check, so it does not run on
           /studio. See components/shared/google-analytics.tsx for why.
+
+          Production only. Local dev and Vercel preview deployments were
+          sending visits into the live GA4 property. VERCEL_ENV is set by
+          Vercel on every deployment and is "production" only there; it is
+          unset locally, so `next dev` and `next start` load no tag either.
         */}
-        <GoogleAnalytics />
+        {process.env.VERCEL_ENV === "production" && <GoogleAnalytics />}
         <AnalyticsEvents />
       </head>
       <CSPostHogProvider>

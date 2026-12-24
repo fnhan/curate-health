@@ -19,7 +19,7 @@ Site is 51 URLs in the sitemap as of 2026-09-19. Health and wellness clinic with
 
 ---
 
-## Outstanding work, as of 2026-12-10
+## Outstanding work, as of 2026-12-17
 
 **This is the list.** Frank asked on 2026-11-02 for outstanding work to be kept
 in one place. Update it in the same change that finishes or adds an item, and
@@ -29,8 +29,7 @@ index) never appears here.
 
 | # | Item | Whose | State |
 | --- | --- | --- | --- |
-| 1 | **Search Console**: Request indexing for `/services/physiotherapy`, `/products/custom-foot-orthotics`, `/services/recovery-sanctuary/outdoor-yoga-therapy` and `/blog`; Validate fix on the `/services/mental-health` duplicate and on Events "Missing field startDate" | Frank | to do |
-| 4 | **Blog**: a topic plan from what Toronto actually searches, then one substantial post per practitioner. Each needs that practitioner's sign-off | Claude Code drafts, practitioners sign off | not started |
+| 4 | **Blog**: a topic plan from what Toronto actually searches, then one substantial post per practitioner. Each needs that practitioner's sign-off. **`/blog/curate-health-on-diet-and-exercise` is crawled and left out of Google's index**, 2024 copy at about 400 words, so the plan rewrites or replaces it rather than resubmitting it | Claude Code drafts, practitioners sign off | not started |
 | 5 | **Photos**: Ariel Zohar's (1001x685, renders soft), Claire Kim's (a placeholder), and the compression stockings and foot orthotics cutouts (too small for a crisp share card) | Frank | to do |
 | 6 | **Newsletter safety net**: create a Formspree form and set `NEWSLETTER_FALLBACK_ENDPOINT` in Vercel. Until then a refused signup reaches only the Vercel log | Frank | to do |
 | 7 | **Vercel plan**: Hobby bars commercial use; Pro is his decision | Frank | open |
@@ -38,12 +37,45 @@ index) never appears here.
 | 13 | **Service page openings**: who provides it, what a first visit involves and how long it takes, how to book, on chiropractic, physiotherapy, massage, naturopathy, acupuncture and psychotherapy, plus the steps of an orthotics fitting. **The OHIP line is the Curate Lifestyle program's only**; these pages need a benefits line Frank confirms | Claude Code drafts, each practitioner signs off | **deferred by Frank 2026-11-26**, "Leave service page revamp to later" |
 | 14 | **Unsigned health claims** on those pages and in older meta descriptions, listed in the audit's content finding 4, for example "reducing the need for medication or surgery" and the cold plunge's "Reduce inflammation, boost recovery" | Claude Code drafts, practitioners sign off | deferred with 13 |
 | 17 | **Listings and mentions**: Bing Webmaster Tools, Bing Places, Apple Business Connect, Yelp, Yellow Pages (none found), college and association finders, the B Corp directory profile, supplier locators such as Flowpresso's, all with the exact name, address and phone. **Then earned mentions**: local "best of" lists and neighbourhood press, BlogTO and the like for the cafe. AI answers to "best X near me" are assembled from exactly these, see "GEO, where it stands" below | Frank or the agency | to do |
-| 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read | Frank | to do |
+| 18 | **Google API access for Claude Code**: Search Console with Full access and a free PageSpeed key, saved to `C:\Users\Chiro1\.config\claude-seo\`, so real queries and loading scores can be read. **Optional since 2026-12-17**: Frank's Google sign-in in the browser pane gives Claude Code Search Console through the screen, and the key would only save clicks | Frank | optional |
 | 19 | **AI answer baseline**: ask ChatGPT, Perplexity and Google "best chiropractor in Midtown Toronto" and similar, and record whether Curate appears **and which sites each answer cites**: those citations are the list of places to be mentioned, item 17. Same questions monthly | Frank | to do |
-| 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting). (The "Take The Survey" popup was blank because the CSP blocked Youform, fixed 2026-12-10) | Frank | low priority |
-| 21 | **Curate Cafe**, from Owner.com's grader. **In Google, Frank's:** more reviews; checking the listing's menu link points at `/cafe/menu`; pasting the revised description with matcha and coffee. **The site's part is done**: the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
-| 22 | **Internal links to pages almost on page one**, from the reel Frank sent on 2026-12-10. From Search Console, the pages sitting at positions 4 to 20; then one link in the body copy of the strongest related page to each, worded as the page's own query. Every blog post from item 4 ships linked to its service and practitioner pages, and linked back from them. **Needs 18**; no extra connector, see "The internal links reel" below | Claude Code, after 18 | waiting on 18 |
-| 23 | **Practitioners' own profiles**: each practitioner's LinkedIn and other public professional profiles name Curate Health and link to their page here, and their page's `Person` markup lists those profiles in `sameAs`, which is empty for all seven today. Ties each person to Curate for search engines and AI answers. Not the college register, which carries the registration number, kept off public pages since the restructure brief | the practitioners send their URLs; Claude Code adds them | to do |
+| 20 | **Low**: `http://curatehealth.ca` takes two redirects (a Vercel domain setting) | Frank | low priority |
+| 21 | **Curate Cafe**, from Owner.com's grader: **more Google reviews**, which only asking regulars changes, never for anything in return. **Everything else is done**: the listing's menu link opens `/cafe/menu` and its revised description is up, Frank confirmed on 2026-12-17; on the site, the cafe titles, the neighbourhood sentence and the newsletter contrast since #312, and the `/cafe` search description, his draft B, since 2026-11-26. See "Curate Cafe and the Owner.com grade" below | Frank | in progress |
+| 22 | **Internal links to pages almost on page one**, from the reel Frank sent on 2026-12-10. From Search Console, the pages sitting at positions 4 to 20; then one link in the body copy of the strongest related page to each, worded as the page's own query. Every blog post from item 4 ships linked to its service and practitioner pages, and linked back from them. **No longer waits on 18**: Frank's Google sign-in in the browser pane, since 2026-12-17, lets Claude Code read the Performance report there; see "The internal links reel" below | Claude Code | can start |
+| 25 | **The sitemap, read again**: Google last read `sitemap.xml` on 2025-03-05 and found 38 pages; it lists 56. Resubmitted 2026-12-17. Check in Search Console, Sitemaps, that Last read has moved and Discovered pages is 56; if it has not moved within a week, find out why Google stopped reading it. See "Search Console, read 2026-12-17" | Claude Code, in the browser pane | check from 2026-12-19 |
+
+### Search Console, read 2026-12-17
+
+Frank signed in to Google inside the browser pane, so Claude Code worked
+through what was item 1 itself. **All of it is done; none of it needs doing
+again:**
+
+- **Indexing requested** for `/services/physiotherapy`, crawled on 2026-09-17
+  and left out, and `/services/recovery-sanctuary/outdoor-yoga-therapy`, which
+  Google did not know at all at the www address: the page it crawled in June
+  was the old address without www. `/products/custom-foot-orthotics`, `/blog`
+  and `/services/recovery-sanctuary/outdoor-pilates` were already indexed.
+- **Both Validate fix items had already passed**: the `/services/mental-health`
+  duplicate, and the Events "Missing field startDate", with the three classes
+  valid. `validFrom` stays unset, per CH-107.
+- **The sitemap had not been read since 2025-03-05.** Google found 38 pages
+  then; it lists 56. It answers 200 to Googlebot and robots.txt names it, so it
+  was resubmitted rather than changed, and item 25 checks that Google reads it.
+  The likeliest reason two live pages showed "No referring sitemaps detected".
+- **Crawled, currently not indexed, 17**: ten font files and two `/icon`
+  addresses, which are not pages; three old addresses that now redirect;
+  physiotherapy, above; and `/blog/curate-health-on-diet-and-exercise`, item 4.
+- **Not found, 2**: an old build's font file and `/$`. Neither is a page.
+- **The three old legal addresses are unknown to Google**, all six forms, with
+  and without www, with no referring page and no sitemap. So they get no
+  redirects; see "The survey dialog opened empty".
+- **"Page with redirect" shows Validation failed.** Somebody pressed Validate
+  on it; it fails because those addresses are redirects on purpose. Leave it.
+
+**Search Console needs a wide window in the browser pane.** Below about 1900
+pixels its URL inspection box is hidden; set the viewport to 1920x1080 and
+reload. A burst of inspections earns "Something went wrong", which a retry a
+minute later clears.
 
 ### The internal links reel. Checked 2026-12-10
 
@@ -91,9 +123,14 @@ visibility more closely than any link measure, and its December 2025
 follow-up found the same for ChatGPT and AI Mode. A correlation, but it is the
 strongest one anyone has published, and "best X near me" answers are built
 from listings, reviews and roundups. So: items 17 and 21 for mentions and
-reviews, 19 to measure, 23 to tie each practitioner to Curate. **On the
-site**, the lever left is content that answers the questions people ask: the
-blog, item 4, and the service page openings, item 13, deferred by Frank.
+reviews, and 19 to measure. **On the site**, the lever left is content that
+answers the questions people ask: the blog, item 4, and the service page
+openings, item 13, deferred by Frank.
+
+**No practitioner's LinkedIn or other personal profile goes on the site, not
+even in the markup's `sameAs`. Frank, 2026-12-17: "that's a bad idea".** It was
+item 23, proposed so search engines tie each person to Curate. Closed; do not
+raise it again.
 
 **Not worth doing:** FAQPage markup, CH-101; treating llms.txt as a lever,
 since Google ignores it and it stays only because it costs nothing; and any
@@ -181,6 +218,93 @@ by" panels hidden in the page list every appointment Jane sells** and prove
 nothing about the link. **The appointment the link selects is the one element
 carrying `aria-expanded="true"`.** All seven links above were read that way on
 2026-11-26.
+
+### The survey dialog opened empty. Fixed 2026-12-10
+
+**"Take The Survey", in the band that closes every page, opened an empty
+dark green box from 2026-09-12 to 2026-12-10.** The dialog frames the Youform
+survey, and CH-012's security policy had no `frame-src` entry for
+`app.youform.com`, so the browser blocked it and said so only in the console.
+`YOUFORM` in `lib/security-headers.mjs` is the fix, which shipped in #325.
+
+**Why the inventory missed it, which is the lesson.** The CH-012 allowlist was
+read off rendered HTML and what runs in the browser on load, and the iframe is
+in neither: Radix renders a dialog's content only once it opens. **Anything
+shown behind a click has to be clicked to be found**, and the audit reads
+headers, so it never could.
+
+**The survey is Frank's, in Youform, and it is current**: 33 blocks that ask
+what brings someone in, name the practitioners for each answer and mention the
+Curate Lifestyle Program, then ask for a name and phone number for a
+complimentary consult. It was read off the form's own definition rather than
+by clicking through, and **nobody here has gone past the first screen of it**:
+reaching the thank-you screen means sending Frank's team a fake lead. So two
+things are unverified, the six second redirect to /contact the thank-you
+screen is set to do, and whether it lands inside the dialog.
+
+**It collects health information.** A name, a phone number and the conditions
+someone chooses, held by Youform. That had stopped with the dialog in
+September and resumes with this fix.
+
+**Its privacy link went to /privacy, a 404.** The legal pages moved under
+`/legal` on 2025-01-05 without redirects. **The survey links straight to
+`/legal/privacy-and-cookies` since 2026-12-17**, below, **and the old
+addresses get no redirects.** 301s were drafted, and Frank asked why
+addresses nothing used needed fixing, which was the right question: Search
+Console on 2026-12-17 reports `/privacy`, `/terms-of-use` and `/accessibility`,
+with and without www, as unknown to Google, with no referring page and no
+sitemap. The survey was their one known user. Add a redirect only if one of
+them turns up in Search Console's Not found list.
+
+#### The survey's text, edited and published 2026-12-17
+
+Frank's go the same day. Every change, so any of them can be put back:
+
+- the privacy line reads "our Privacy and Cookies Policy", those words the
+  link, where it printed the old address twice after a spaced hyphen;
+- "Pilaties" and "Yoga Thearpy" corrected, the second "yoga" under
+  Flexibility and Balance gone, and "Physiotherapist" capitalised under
+  Longevity as it is everywhere else;
+- the eleven results that offer the Curate Lifestyle Program say "partially
+  covered by OHIP and most benefit programs (referral required)", where they
+  said "partially OHIP-covered", and the program's name links to
+  `/our-programs#curate-lifestyle`;
+- the six that name Master Health Blueprint link it to
+  `/our-programs#master-health-blueprint`;
+- the metabolic result, which follows the choice "Diabetes/metabolic disease
+  management", no longer promises to "stabilize blood sugar and improve
+  metabolic function". It uses the line the other ten use, "our team works
+  together to help you achieve your goals", until Dr. Leong signs off a
+  stronger one;
+- the thank-you screen lost its two exclamation marks.
+
+**"i.e." stays in the autoimmune choice**, Frank's call: "i.e.=e.g.".
+
+**The Curate Lifestyle page said "Covered by OHIP and most health benefit
+programs"**, dropping "partially", in `service-lifestyle.tsx`. It carries the
+house line since the same day, his go with the survey's.
+
+**Three readings of this survey were wrong, and all three the same way.**
+Master Health Blueprint has no page of its own but a section on /our-programs,
+`#master-health-blueprint`, and Frank pointed it out: it "does have a page".
+The "Mental Health and Emotional Wellness" label is a leftover in the form's
+data that visitors never see: a choice block shows its `question`, which reads
+"What aspects of wellness are you looking to improve?". And the "Create your
+own Youform" button proposed for removal was never on screen: the thank-you
+screen is set to Redirect, so it shows "Redirecting, please wait..." and opens
+/contact after six seconds, and the form's own Youform badge was already
+hidden. **Read what a block displays before calling its text a defect.**
+
+**How it was edited, for next time.** The builder keeps the form in a Pinia
+store called `form`, and `updateBlockProperty(blockId, field, value)` is the
+call its own text editor makes; the `sync` store saves the draft within two
+seconds. `GET /api/forms/jsx4s1rb`, signed in, returns `fields`, what is live,
+beside `draft_fields`, so the two can be compared before an edit and after:
+on the day they differed only in the fifteen screens meant to change, and in an
+empty `video` field the builder adds to the first screen on opening. "Publish
+form" makes the draft live. The live definition is `window.youForm.formBlocks`
+in the page at `app.youform.com/forms/jsx4s1rb`, which needs no sign-in, so a
+copy taken with curl is the backup and the check.
 
 ### Small page facts, item 16. Done 2026-12-03
 
@@ -300,8 +424,9 @@ shown only when its page exists**: `/our-programs/{slug}`, and the only page
 there a program has is the Curate Lifestyle one, rendered from the
 `serviceLifestyle` document of the same slug, so `pageLive` checks for that
 document. Essential Series and Master Health Blueprint have documents and no
-pages, and adding a practitioner to either shows nothing rather than a link to
-a 404.
+page of their own, only a section each on /our-programs, such as
+`#master-health-blueprint`, so adding a practitioner to either shows nothing
+rather than a link to a 404.
 
 **`provides` reads the practitioners list, not `references()`.** A treatment
 also points at a practitioner through `consultPractitioner`, since #314, and

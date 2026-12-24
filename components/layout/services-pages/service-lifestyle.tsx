@@ -433,7 +433,10 @@ export default function ServiceLifestyleContent({
                   doctor triple-certified in Internal Medicine,
                   Gastroenterology/Hepatology, and Lifestyle Medicine.
                 </li>
-                <li>Covered by OHIP and most health benefit programs</li>
+                {/* The house OHIP line, word for word. It read "Covered by OHIP
+                    and most health benefit programs" until 2026-12-17, which
+                    dropped "partially"; Frank's go the same day. */}
+                <li>Partially covered by OHIP and most benefit programs</li>
                 <li>
                   Flexible to participate in-person or online, although we do
                   encourage in-person

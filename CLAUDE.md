@@ -33,6 +33,7 @@ index) never appears here.
 | 4 | **Blog**: a topic plan from what Toronto actually searches, then one substantial post per practitioner. Each needs that practitioner's sign-off | Claude Code drafts, practitioners sign off | not started |
 | 5 | **Photos**: Ariel Zohar's (1001x685, renders soft), Claire Kim's (a placeholder), and the compression stockings and foot orthotics cutouts (too small for a crisp share card) | Frank | to do |
 | 6 | **Newsletter safety net**: create a Formspree form and set `NEWSLETTER_FALLBACK_ENDPOINT` in Vercel. Until then a refused signup reaches only the Vercel log | Frank | to do |
+| 26 | **PostHog**: an account on the US region, the project key into Vercel as `NEXT_PUBLIC_POSTHOG_KEY` (beside item 6's setting), Session replay on, and the PostHog connector connected; then Claude Code checks recordings arrive. See "PostHog, ready to switch on" under CH-113 | Frank, then Claude Code | to do |
 | 7 | **Vercel plan**: Hobby bars commercial use; Pro is his decision | Frank | open |
 | 8 | **Google Business Profile**: the primary category; whether a second listing exists for 989 Eglinton, per the CH-025 place id note; whether the old Downtown listing at 777 Bay still shows as open; the cafe as its own listing; the name reading "Curate Health" | the agency, or Frank | unverified |
 | 13 | **Service page openings**: who provides it, what a first visit involves and how long it takes, how to book, on chiropractic, physiotherapy, massage, naturopathy, acupuncture and psychotherapy, plus the steps of an orthotics fitting. **The OHIP line is the Curate Lifestyle program's only**; these pages need a benefits line Frank confirms | Claude Code drafts, each practitioner signs off | **deferred by Frank 2026-11-26**, "Leave service page revamp to later" |
@@ -1156,7 +1157,7 @@ integration is added, add its origin in the same change.
 | `*.mux.com`                                                          | hero video, poster frames  |
 | `*.litix.io`                                                         | Mux playback analytics     |
 | `www.googletagmanager.com`                                           | gtag.js                    |
-| `*.google-analytics.com`, `*.analytics.google.com`, `www.google.com` | GA4 collect beacons        |
+| `*.google-analytics.com`, `analytics.google.com`, `*.analytics.google.com`, `www.google.com` | GA4 collect beacons        |
 | `www.gstatic.com`                                                    | Mux player's Cast SDK      |
 | `www.google.com`, `maps.google.com`                                  | the map on /contact        |
 | `formspree.io`                                                       | contact and programs forms |
@@ -1166,12 +1167,21 @@ integration is added, add its origin in the same change.
 page opened blank from the day this policy shipped. The audit reads headers and
 cannot see a frame being refused, which is the paragraph below in practice.
 
+**GA4's page views were refused at their first address until 2026-12-17.**
+gtag had started sending them to the bare `analytics.google.com`, and a CSP
+wildcard needs a label in front, so `*.analytics.google.com` never matched it.
+gtag then retried at `www.google.com/g/collect`, which is allowed, so GA4's
+Realtime report still showed every visit, and every page logged the refusal.
+The bare host is listed now. **Two refusals stay on purpose**:
+`stats.g.doubleclick.net` and `www.google.ca/ads/ga-audiences` are Google
+Signals' advertising pings, not counting.
+
 **PostHog is deliberately absent.** It is proxied through `/ingest` by the
 rewrites, so it is same-origin and `'self'` covers it. Adding
 `us.i.posthog.com` would let a later change talk to PostHog directly and
-quietly lose the proxy that keeps those requests past ad blockers.
-`NEXT_PUBLIC_POSTHOG_KEY` is not in `.env.local`, so this path could not be
-exercised locally. It cannot be blocked by this CSP either way.
+quietly lose the proxy that keeps those requests past ad blockers. It starts
+only once `NEXT_PUBLIC_POSTHOG_KEY` is set, see "PostHog, ready to switch on"
+under CH-113. It cannot be blocked by this CSP either way.
 
 **The Mux wildcard is load-bearing.** `stream.mux.com` is only where the player
 asks. Mux redirects the manifest and every segment to a regional edge host
@@ -3331,6 +3341,50 @@ fires. For that, load a page, run
 Now link. Verified that way on the homepage and `/contact` before merge: all
 five fire, an internal link and an Instagram link correctly fire nothing, and a
 real Book Now button already in the markup fires without any component edit.
+
+#### PostHog, ready to switch on. 2026-12-17
+
+Frank asked for PostHog to work and for its data to be readable here. **What
+it adds to GA4 is session recordings**: watching what a visitor does on a page
+before they book, or before they leave. GA4 already counts visits and the
+Book Now, call and email clicks. It does nothing for search rankings. Free at
+this site's traffic, and the library already shipped on every page.
+
+**It was installed and never switched on.** `posthog.init` ran on every page
+with an empty key and printed "PostHog was initialized without a token".
+`components/providers/posthog-provider.tsx` now starts it only when
+`NEXT_PUBLIC_POSTHOG_KEY` is set, and never in the Studio or inside a frame,
+which on this site is the Studio's preview, for the reason GA4 stays out of
+the Studio. posthog-js 1.187 to 1.465.
+
+- **`defaults: "2026-08-30"`, a date, not `"latest"`**, so a library update
+  cannot change what is collected unannounced. From the 2025-05-24 set on, a
+  page change made without a full reload counts as a page view. Every link
+  inside this site is one, so 1.187 only ever counted the page a visitor
+  landed on.
+- **`maskAllInputs: true` is set in code**, which overrides the project's
+  own setting: anything typed into a field is hidden in recordings. The
+  contact form takes free text on a health site.
+- **`/ingest/array/:path*` goes to the assets host**, because posthog-js asks
+  its assets host for the project's settings at `/array/{key}/config`.
+  `skipTrailingSlashRedirect` was already set for PostHog's trailing slash
+  addresses; checked on production, `/ingest/e/` reaches PostHog rather than
+  a redirect.
+- **The privacy policy already names PostHog**, as product and web
+  analytics. It does not say recordings.
+
+**What Frank does, then what Claude Code checks:** a PostHog account on the
+**US** region, which the proxy points at; the project key, `phc_...`, into
+Vercel as `NEXT_PUBLIC_POSTHOG_KEY` for Production; Session replay on in the
+project's settings; a redeploy, since `NEXT_PUBLIC_` values are fixed at build
+time. Then load production in the browser pane: requests to `/ingest` answer
+200, no CSP refusal, and the visit shows in PostHog. **Reading the data** is
+the PostHog connector, from the claude.ai directory, once he connects it.
+
+**A local build counts in GA4.** It loads the same gtag, so every page
+verified on localhost lands in property `G-MJMZWNNWVP` with localhost as the
+host. Filter on hostname when reading GA4. Frank's Google sign-in in the
+browser pane opens GA4 as well as Search Console.
 | CH-117 | Retire the orphaned image assets. **Deferred by Frank on 2026-09-13, to be raised again later.** See below                                                        |
 
 ### CH-116 Retire the content nothing uses

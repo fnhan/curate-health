@@ -71,11 +71,19 @@ const HOMEPAGE_SECTIONS = new Set([
  * cut Vercel ISR Writes took the accident away, so the webhook now purges the
  * whole site for these types deliberately.
  *
+ * `popupBanner` joined on 2026-12-24. The shared layout draws it on every page,
+ * and without it here a published popup waited out the one hour cache, as did
+ * switching one off.
+ *
  * Still not announced to IndexNow. That is unchanged and correct: IndexNow
  * asks sites not to resubmit everything, and Bing finds a footer change on
  * its own crawl.
  */
-export const SITE_WIDE_TYPES = new Set(["siteSettings", "siteMetadata"]);
+export const SITE_WIDE_TYPES = new Set([
+  "siteSettings",
+  "siteMetadata",
+  "popupBanner",
+]);
 
 /**
  * The pages a published document appears on, as site paths.

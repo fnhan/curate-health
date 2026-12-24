@@ -765,7 +765,14 @@ export const PILLARS_OF_HEALTH_QUERY = groq`*[_type == "pillarsOfHealth" && page
 
 // * Settings / Shared Queries
 
-export const POPUP_BANNER_QUERY = groq`*[_type == "popupBanner" && isActive == true][0]{
+/*
+ * The most recently edited active popup wins, should two ever be on at once.
+ *
+ * Vercel's data cache outlives a deploy and is keyed on the query text. This
+ * reword, 2026-12-24, is also what got the holiday popup onto the 38 pages
+ * that kept rendering the copy saved before it was published.
+ */
+export const POPUP_BANNER_QUERY = groq`*[_type == "popupBanner" && isActive == true] | order(_updatedAt desc)[0]{
   title,
   content,
 }`;

@@ -251,6 +251,16 @@ only as the fallback for a Curate Lifestyle page with no form on it.
 **Live since #320, 2026-12-10**: the button's address on production is
 Frank's URL exactly.
 
+**The form is V8 since 2026-12-29.** Three documents each hold their own
+reference to the PDF, Curate Lifestyle, the Curate Lifestyle Program and Our
+Programs, so replacing it in the Studio means all three.
+`scripts/swap-referral-form.js` moves them together, transaction
+`iC7XMlXWJMi57ja4sNkfbN`, after
+`sanity-backup-2026-12-29-before-referral-form-v8-documents-raw.tar.gz`. Use the
+`-raw` file to undo it: the plain `--no-assets` export leaves out which PDF each
+page points to. Dr. Leong's page is purged with the Curate Lifestyle document
+now; before, it kept the old form until the hour's cache ran out.
+
 ### Doctors are "Dr. Leong", and Dr. Leong runs Curate Lifestyle. 2026-12-10
 
 **A practitioner page calls a doctor "Dr. Surname", never the first name.**

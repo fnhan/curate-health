@@ -13,7 +13,7 @@
  * Refuses if the file is not the one Frank sent, if anything other than those
  * three fields references the old form, or if a draft of one of them exists,
  * since publishing it would put the old form back. The old PDF stays in the
- * library, unreferenced.
+ * library, unreferenced. Applied in transaction iC7XMlXWJMi57ja4sNkfbN.
  */
 const crypto = require("node:crypto");
 const fs = require("node:fs");

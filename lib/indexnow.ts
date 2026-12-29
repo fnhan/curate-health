@@ -35,13 +35,17 @@ const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 export const DOCUMENT_PATHS_QUERY = `*[_id == $id][0]{
   _type,
   "slug": coalesce(slug.current, treatmentSlug.current),
-  "serviceSlug": service->slug.current
+  "serviceSlug": service->slug.current,
+  "referralFormPractitioners": select(_type == "serviceLifestyle" =>
+    *[_type == "practitioner" && isActive != false && bookingCtaTarget == "curateLifestyleReferralForm" && defined(slug.current)].slug.current
+  )
 }`;
 
 export type DocumentForPaths = {
   _type: string;
   slug?: string | null;
   serviceSlug?: string | null;
+  referralFormPractitioners?: string[] | null;
 } | null;
 
 /** The homepage sections, each its own document in the Studio. */
@@ -140,7 +144,15 @@ export function pathsForDocument(doc: DocumentForPaths): string[] {
         ? [treatmentPath(doc.serviceSlug, slug), servicePath(doc.serviceSlug)]
         : [];
     case "serviceLifestyle":
-      return ["/our-programs/curate-lifestyle"];
+      // A practitioner whose button downloads the referral form reads the file
+      // off this document, so their page changes when the form does. Without
+      // it, Dr. Leong's page kept V7 for up to an hour on 2026-12-29.
+      return [
+        "/our-programs/curate-lifestyle",
+        ...(doc.referralFormPractitioners ?? []).map(
+          (practitioner) => `/about/our-team/${practitioner}`
+        ),
+      ];
     case "serviceLifestyleProgram":
       return ["/our-programs/curate-lifestyle-program"];
     case "ourPrograms":

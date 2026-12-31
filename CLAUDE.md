@@ -261,6 +261,12 @@ Programs, so replacing it in the Studio means all three.
 page points to. Dr. Leong's page is purged with the Curate Lifestyle document
 now; before, it kept the old form until the hour's cache ran out.
 
+**Swapped again on 2026-12-31**, still named V8: the only change is "PCOS" to
+"PMOS/PCOS (Polyendocrine Metabolic Ovarian Syndrome)". Transaction
+`BH43xmNyEzV8o94IH5ztk6`, after
+`sanity-backup-2026-12-31-before-referral-form-update-documents-raw.tar.gz`.
+The script takes any new PDF now, with `--file` and `--sha256`.
+
 ### Doctors are "Dr. Leong", and Dr. Leong runs Curate Lifestyle. 2026-12-10
 
 **A practitioner page calls a doctor "Dr. Surname", never the first name.**

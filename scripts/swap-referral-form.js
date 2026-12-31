@@ -13,7 +13,8 @@
  * exists, since publishing it would put the old form back. The old PDF stays in
  * the library, unreferenced.
  *
- * Applied 2026-12-29 (V7 to V8, iC7XMlXWJMi57ja4sNkfbN).
+ * Applied 2026-12-29 (V7 to V8, iC7XMlXWJMi57ja4sNkfbN,
+ * and 2026-12-31 (V8 with the PMOS/PCOS wording, BH43xmNyEzV8o94IH5ztk6).
  */
 const crypto = require("node:crypto");
 const fs = require("node:fs");
